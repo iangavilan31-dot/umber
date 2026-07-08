@@ -118,12 +118,12 @@ const PROJECTS: Project[] = [
 
 export function Work() {
   return (
-    <Section id="work" ariaLabel="Selected work">
+    <Section id="portfolio" ariaLabel="Our own work — real, shipped projects">
       <Container className="flex flex-col gap-14">
         <Reveal>
           <SectionHeading
-            eyebrow="Selected work"
-            title="Real sites we've designed and built"
+            eyebrow="Our own work"
+            title="Real sites we've designed and built — go see them live"
             tag="A new studio, so no borrowed client logos here — this is our own work. The same care goes into every project, whatever the business."
           />
         </Reveal>

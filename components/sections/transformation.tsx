@@ -6,44 +6,73 @@ import { Reveal } from "@/components/motion";
 
 type Device = "desktop" | "tablet" | "phone";
 
-const FRAMES: Record<Device, string> = {
-  desktop: "w-full max-w-[880px] aspect-[16/10]",
-  tablet: "w-full max-w-[480px] aspect-[4/5]",
-  phone: "w-full max-w-[300px] aspect-[9/16]",
+const WRAPPER: Record<Device, string> = {
+  desktop: "max-w-[880px]",
+  tablet: "max-w-[480px]",
+  phone: "max-w-[300px]",
 };
+const ASPECT: Record<Device, string> = {
+  desktop: "aspect-[16/10]",
+  tablet: "aspect-[4/5]",
+  phone: "aspect-[9/16]",
+};
+
+/* Mock roots scale with the frame via container-query units; all inner sizes are em. */
+const MOCK_FONT = { fontSize: "clamp(7px, 1.9cqw, 17px)" };
 
 function BeforeDental() {
   return (
-    <div aria-hidden className="flex h-full w-full flex-col overflow-hidden bg-[#efe9dc] font-serif text-[#3b3b3b]">
-      <div className="flex items-center justify-between border-b-4 border-[#7a9a7a] bg-[#f7f3e8] px-4 py-2.5">
-        <span className="text-[11px] font-bold tracking-wide text-[#4a6a4a]">CEDAR DENTAL CLINIC</span>
-        <span className="text-[8px] underline">Home | Services | About | Contact | FAQ | Forms</span>
+    <div aria-hidden style={MOCK_FONT} className="flex h-full w-full flex-col overflow-hidden bg-[#efe9dc] font-serif text-[#3b3b3b]">
+      <div className="bg-[#ffe9a8] px-[1em] py-[0.35em] text-center text-[0.62em] font-bold text-[#8a2f2f]">
+        *** NOTICE: We have MOVED! New address: 4420 Cedar Ave Suite 12B — please update your bookmarks!! ***
       </div>
-      <div className="grid flex-1 grid-cols-[1fr_120px] gap-3 p-4">
-        <div className="flex flex-col gap-2">
-          <span className="text-[12px] font-bold italic">Welcome to our practice!</span>
-          <span className="text-[8px] leading-relaxed">
+      <div className="flex items-center justify-between border-b-[0.3em] border-[#7a9a7a] bg-[#f7f3e8] px-[1.2em] py-[0.7em]">
+        <span className="text-[0.95em] font-bold tracking-wide text-[#4a6a4a]">CEDAR DENTAL CLINIC</span>
+        <span className="text-[0.62em] underline">Home | Services | About | Contact | FAQ | Forms | Links</span>
+      </div>
+      <div className="grid flex-1 grid-cols-[1.6fr_1fr] gap-[1em] p-[1.2em]">
+        <div className="flex flex-col gap-[0.7em]">
+          <span className="text-[1.05em] font-bold italic">Welcome to our practice!</span>
+          <span className="text-[0.72em] leading-relaxed">
             Cedar Dental Clinic has been serving families since 1994. We offer cleanings, fillings,
-            crowns, bridges, extractions, and much more. Our friendly staff looks forward to seeing
-            you. Please download and print your patient forms before arriving. Office hours vary by
-            season, please call.
+            crowns, bridges, extractions, root canals, dentures, and much more. Our friendly staff
+            looks forward to seeing you. Please download and print your patient forms before
+            arriving. Office hours vary by season, please call.
           </span>
-          <span className="text-[8px] leading-relaxed text-[#666]">
-            NOTICE: We have moved! Our new address is 4420 Cedar Ave Suite 12B. Parking available in
-            rear. We accept most insurance, please call to verify...
+          <span className="text-[0.72em] leading-relaxed text-[#666]">
+            We accept most insurance plans, please call our office to verify your coverage before
+            your appointment. Parking is available in the rear lot. Se habla espanol. For emergencies
+            after hours, please call the answering service...
           </span>
-          <span className="mt-1 w-fit border border-[#4a6a4a] bg-[#dcd4bd] px-2 py-1 text-[8px] font-bold">
-            Click Here For Directions
-          </span>
+          <div className="mt-auto flex items-center gap-[0.6em]">
+            <span className="border border-[#4a6a4a] bg-[#dcd4bd] px-[0.8em] py-[0.4em] text-[0.68em] font-bold">
+              Click Here For Directions
+            </span>
+            <span className="text-[0.62em] underline">Download Patient Forms (.doc)</span>
+          </div>
         </div>
-        <div className="flex flex-col gap-2">
-          <div className="h-16 border border-[#bbb] bg-[#dedede]" />
-          <div className="h-16 border border-[#bbb] bg-[#d3ddd3]" />
-          <span className="text-center text-[7px] text-[#777]">Best viewed at 1024×768</span>
+        <div className="flex flex-col gap-[0.8em]">
+          <div className="border border-[#bbb] bg-[#dedede] p-[0.7em]">
+            <span className="text-[0.68em] font-bold">Office Hours</span>
+            <div className="mt-[0.4em] flex flex-col gap-[0.25em] text-[0.6em] text-[#555]">
+              <span>Mon–Thu: 8am to 4pm</span>
+              <span>Fri: by appointment</span>
+              <span>Sat/Sun: CLOSED</span>
+            </div>
+          </div>
+          <div className="flex-1 border border-[#bbb] bg-[#d3ddd3] p-[0.7em]">
+            <span className="text-[0.68em] font-bold">News &amp; Updates</span>
+            <div className="mt-[0.4em] flex flex-col gap-[0.3em] text-[0.6em] leading-snug text-[#555]">
+              <span>• Now offering teeth whitening</span>
+              <span>• Dr. Miller joins our team</span>
+              <span>• Holiday hours posted</span>
+            </div>
+          </div>
+          <span className="text-center text-[0.55em] text-[#777]">You are visitor #004,182</span>
         </div>
       </div>
-      <div className="bg-[#4a6a4a] px-4 py-1.5 text-center text-[7px] text-white/85">
-        © 2013 Cedar Dental Clinic · Site by WebMasterPro
+      <div className="bg-[#4a6a4a] px-[1em] py-[0.45em] text-center text-[0.55em] text-white/85">
+        © 2013 Cedar Dental Clinic · Site by WebMasterPro · Best viewed at 1024×768 in Internet Explorer
       </div>
     </div>
   );
@@ -51,33 +80,37 @@ function BeforeDental() {
 
 function AfterDental() {
   return (
-    <div aria-hidden className="flex h-full w-full flex-col overflow-hidden bg-white text-[#17211b]">
-      <div className="flex items-center justify-between px-5 py-3">
-        <span className="text-[11px] font-semibold tracking-tight">Cedar Dental</span>
-        <div className="flex items-center gap-3">
-          <span className="hidden text-[8.5px] text-[#5c6b61] sm:block">Services · Team · Insurance</span>
-          <span className="rounded-full bg-[#17211b] px-3 py-1.5 text-[8.5px] font-semibold text-white">
+    <div aria-hidden style={MOCK_FONT} className="flex h-full w-full flex-col overflow-hidden bg-white text-[#17211b]">
+      <div className="flex items-center justify-between px-[1.4em] py-[0.9em]">
+        <span className="text-[0.9em] font-semibold tracking-tight">Cedar Dental</span>
+        <div className="flex items-center gap-[1em]">
+          <span className="text-[0.7em] text-[#5c6b61]">Services · Team · Insurance · Contact</span>
+          <span className="rounded-full bg-[#17211b] px-[1em] py-[0.45em] text-[0.7em] font-semibold text-white">
             Book a visit
           </span>
         </div>
       </div>
-      <div className="flex flex-1 flex-col justify-center gap-2.5 px-5">
-        <span className="max-w-[15ch] text-[17px] font-semibold leading-[1.12] tracking-[-0.02em]">
+      <div className="flex flex-1 flex-col items-center justify-center gap-[0.8em] bg-[radial-gradient(60%_80%_at_50%_0%,#eef5f0_0%,#ffffff_70%)] px-[1.4em] text-center">
+        <span className="rounded-full bg-[#e4efe8] px-[0.9em] py-[0.35em] text-[0.62em] font-medium text-[#2e7d5b]">
+          Same-week appointments
+        </span>
+        <span className="max-w-[16ch] text-[2em] font-semibold leading-[1.08] tracking-[-0.02em]">
           Gentle dentistry, easy scheduling.
         </span>
-        <span className="max-w-[30ch] text-[9px] leading-relaxed text-[#5c6b61]">
-          Same-week appointments. Most insurance accepted — we check it for you before you sit down.
+        <span className="max-w-[38ch] text-[0.78em] leading-relaxed text-[#5c6b61]">
+          Most insurance accepted — we check your coverage for you before you ever sit down.
         </span>
-        <div className="mt-1 flex items-center gap-2">
-          <span className="rounded-full bg-[#2e7d5b] px-3 py-1.5 text-[8.5px] font-semibold text-white">
+        <div className="mt-[0.3em] flex items-center gap-[0.8em]">
+          <span className="rounded-full bg-[#2e7d5b] px-[1.2em] py-[0.55em] text-[0.75em] font-semibold text-white">
             Book online
           </span>
-          <span className="text-[8.5px] font-medium text-[#2e7d5b]">or call (555) 014-2200</span>
+          <span className="text-[0.75em] font-medium text-[#2e7d5b]">or call (555) 014-2200</span>
         </div>
+        <span className="text-[0.62em] text-[#8a978e]">★★★★★ 4.9 from local patients</span>
       </div>
       <div className="grid grid-cols-3 gap-px border-t border-[#e6ebe7] bg-[#e6ebe7]">
         {["Cleanings & exams", "Implants & crowns", "Kids welcome"].map((s) => (
-          <div key={s} className="bg-[#f6f8f6] px-3 py-2.5 text-[8px] font-medium text-[#33423a]">
+          <div key={s} className="bg-[#f6f8f6] px-[1em] py-[0.8em] text-center text-[0.7em] font-medium text-[#33423a]">
             {s}
           </div>
         ))}
@@ -88,7 +121,7 @@ function AfterDental() {
 
 export function Transformation() {
   const [device, setDevice] = useState<Device>("desktop");
-  const [pos, setPos] = useState(55);
+  const [pos, setPos] = useState(32);
   const frameRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
@@ -147,8 +180,8 @@ export function Transformation() {
             ))}
           </div>
 
-          <div className="relative">
-            <div className="absolute -top-3 left-1/2 z-20 -translate-x-1/2">
+          <div className={`relative w-full transition-[max-width] duration-300 ${WRAPPER[device]}`}>
+            <div className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap">
               <DemoTag>Concept — fictional business</DemoTag>
             </div>
             <div
@@ -157,7 +190,7 @@ export function Transformation() {
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
               onPointerCancel={onPointerUp}
-              className={`card-edge relative touch-none select-none overflow-hidden rounded-[20px] transition-[max-width] duration-300 ${FRAMES[device]}`}
+              className={`card-edge relative w-full touch-none select-none overflow-hidden rounded-[20px] [container-type:inline-size] ${ASPECT[device]}`}
               style={{ cursor: "ew-resize" }}
             >
               {/* After (base) */}
@@ -170,10 +203,10 @@ export function Transformation() {
               </div>
 
               {/* Labels */}
-              <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-white/90 backdrop-blur-sm">
+              <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-white/90 backdrop-blur-sm">
                 Before
               </span>
-              <span className="pointer-events-none absolute right-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-white/90 backdrop-blur-sm">
+              <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-white/90 backdrop-blur-sm">
                 After
               </span>
 

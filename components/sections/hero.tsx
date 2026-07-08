@@ -90,8 +90,14 @@ function NewSite({ withBars }: { withBars: boolean }) {
 function BrowserDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
-  const reduced = useReducedMotion();
+  const prefersReduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const [stage, setStage] = useState<Stage>("old");
+  // Reduced-motion pins the demo to its final state — but only after mount,
+  // so server and client first paint identically (no hydration mismatch).
+  const reduced = mounted && prefersReduced;
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (reduced || !inView) return;
