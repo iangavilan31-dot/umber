@@ -14,3 +14,15 @@
 - **D-005 (2026-07-08)** Review gate = brief's 10-persona panel (all ≥9.5/10) + Ian's
   standard 3 blind adversarial critics (≥90/100) → `docs/GRADES.md`. No deploy under the
   gate; honest ceiling reported if unreachable.
+- **D-006 (2026-07-08)** Ian's funnel intel (see vault `entities/opportunity-agent.md`):
+  the cold email offers a **free homepage concept, no obligation** — the site must echo and
+  honor that exact offer (not just "book a call"); featured concept work drawn from the
+  priority niches (roofing/dental/law/HVAC etc., clearly labeled as concepts); services
+  mention optional ongoing maintenance. Visitor arrives mid-funnel: email → site → reply/
+  book short call.
+- **D-007 (2026-07-08)** No fabricated testimonials or fake client names/faces — new studio,
+  no real clients yet. FTC rule (eff. 2024-10-21) bans fake/AI testimonials (up to
+  $51,744/violation) and research shows AI-smelling praise is the top fake-tell. Social
+  proof = labeled concept transformations, revealed process, honest guarantees ("you own
+  everything, leave anytime" — direct attack on Scorpion-style lock-in), pricing ranges
+  in FAQ.

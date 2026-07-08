@@ -32,18 +32,27 @@ One place for everything. Never repeated elsewhere. GYAT run started 2026-07-08.
 
 ## Index
 
-- Research report: `ObsidianPKM/research/umber-agency-site-2026-07-08.md` *(pending — Phase 1 running)*
-- Competitor MUST-BEAT bar: below *(pending — Phase 2)*
-- Build brief: `BRIEF.md` *(pending — Phase 4)*
+- Research report (skeptic-gated canon): `ObsidianPKM/research/umber-agency-site-2026-07-08.md`
+- Competitor MUST-BEAT bar: below
+- Build brief: `BRIEF.md` (the standing contract)
 - Boot file: `SESSION_START.md` · Log trio: `DECISIONS.md` / `BUGS.md` / `SESSION_LOG.md`
 - Grades: `docs/GRADES.md` *(pending — Phase 6)*
 
-## MUST-BEAT bar
+## MUST-BEAT bar (skeptic-gated 2026-07-08; scores = inference, facts sourced in vault report)
 
-*(Filled in Phase 2 from the competitor teardown.)*
+| Competitor | Craft | SMB-trust | Steal / beat |
+|---|---|---|---|
+| MetaLab | 9.5 | 2 | Beat: brevity without brand gravity fails cold traffic |
+| Locomotive | 10 | 2 | Steal the finish bar (site = portfolio); beat hidden pricing |
+| Tonik | 9 | 4 | Steal niche discipline + productized entry (free concept) |
+| Hook Agency | 5 | 9 | Steal the trust formula: visible ranges, 1 metric/case, 20-min ask, revealed process |
+| Scorpion | 7 | 4 | Steal the outcome headline energy; attack lock-in: "you own everything" |
+| Wonderist | 6 | 8 | Steal client-unit ROI framing (leads/calls/bookings) |
+
+**The line to clear:** Locomotive-tier craft × Hook-tier trust structure × Wonderist client-unit
+framing × Tonik niche focus — plus the open ground nobody fills: before/after slider,
+self-serve review demo (Demo-labeled), booking near the hero. All proof honest (D-007).
 
 ## Next
 
-1. Phase 1 research lands → skeptic gate → vault report
-2. Phase 2 MUST-BEAT table → this file
-3. Phase 4 BRIEF.md → Phase 5 build → Phase 6 gate
+1. Phase 4 BRIEF.md → Phase 5 build → Phase 6 gate (10 personas ≥9.5 + 3 blind critics ≥90)
