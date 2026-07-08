@@ -16,6 +16,9 @@ const ASPECT: Record<Device, string> = {
   tablet: "aspect-[4/5]",
   phone: "aspect-[9/16]",
 };
+/* Default reveal per device: before-slice wide enough to read as dated,
+   after-hero headline fully clear of the divider. */
+const DEFAULT_POS: Record<Device, number> = { desktop: 21, tablet: 14, phone: 12 };
 
 /* Mock roots scale with the frame via container-query units; all inner sizes are em. */
 const MOCK_FONT = { fontSize: "clamp(7px, 1.9cqw, 17px)" };
@@ -121,7 +124,7 @@ function AfterDental() {
 
 export function Transformation() {
   const [device, setDevice] = useState<Device>("desktop");
-  const [pos, setPos] = useState(32);
+  const [pos, setPos] = useState(DEFAULT_POS.desktop);
   const frameRef = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
 
@@ -170,7 +173,10 @@ export function Transformation() {
                 key={d}
                 type="button"
                 aria-pressed={device === d}
-                onClick={() => setDevice(d)}
+                onClick={() => {
+                  setDevice(d);
+                  setPos(DEFAULT_POS[d]);
+                }}
                 className={`rounded-full px-4 py-1.5 text-[0.8438rem] font-medium capitalize transition-colors duration-150 ${
                   device === d ? "bg-surface-3 text-ink" : "text-ink-2 hover:text-ink"
                 }`}
