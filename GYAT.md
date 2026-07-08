@@ -55,4 +55,11 @@ self-serve review demo (Demo-labeled), booking near the hero. All proof honest (
 
 ## Next
 
-1. Phase 4 BRIEF.md → Phase 5 build → Phase 6 gate (10 personas ≥9.5 + 3 blind critics ≥90)
+> ⚠️ CONCURRENCY (2026-07-08): a second session (Opus 4.8) ran Phase 5 in parallel — see
+> SESSION_LOG S02 + DECISIONS D-008..D-011. Coordinate before rebuilding sections.
+
+1. ~~Phase 5 build~~ **DONE (S02)**: all sections wired in `app/page.tsx` and rendering
+   (:5129, desktop + mobile, zero console errors). Added `work.tsx` (real live-work proof).
+2. Phase 6 gate — 10 personas ≥9.5 + 3 blind critics ≥90 → `docs/GRADES.md` (NOT run yet).
+3. Before deploy / real traffic: wire conversion (domain + inbox + form backend; the booking
+   form is `mailto:`-only), confirm FAQ pricing, confirm name/domain. See DECISIONS D-009/D-010.

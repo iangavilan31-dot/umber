@@ -22,7 +22,7 @@ export function Section({
   ariaLabel?: string;
 }) {
   return (
-    <section id={id} aria-label={ariaLabel} className={`py-24 md:py-28 ${className}`}>
+    <section id={id} aria-label={ariaLabel} className={`scroll-mt-20 py-24 md:py-28 ${className}`}>
       {children}
     </section>
   );

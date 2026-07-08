@@ -13,11 +13,25 @@ const errors = [];
 const shot = async (page, name, opts = {}) =>
   page.screenshot({ path: `${OUT}${name}.png`, ...opts });
 
-const run = async () => {
-  const browser = await chromium.launch({
-    headless: false,
-    args: ["--window-position=-1080,-578", "--window-size=1100,1800"],
+// Scroll the whole page top→bottom→top so every scroll-reveal fires before a
+// full-page capture (otherwise below-fold reveals never enter the viewport and
+// render as voids in the screenshot).
+const primePage = async (page) => {
+  await page.evaluate(async () => {
+    const h = document.body.scrollHeight;
+    for (let y = 0; y <= h; y += Math.round(window.innerHeight * 0.7)) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 90));
+    }
+    window.scrollTo(0, 0);
+    await new Promise((r) => setTimeout(r, 250));
   });
+};
+
+const run = async () => {
+  // Headless: this is a DOM/CSS site (no WebGL canvas), so headless renders
+  // identically and doesn't depend on a physical window staying open.
+  const browser = await chromium.launch({ headless: true });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   page.on("console", (m) => {
@@ -98,6 +112,7 @@ const run = async () => {
   // Full page
   await page.goto(BASE, { waitUntil: "networkidle" });
   await page.waitForTimeout(1000);
+  await primePage(page);
   await shot(page, "00-fullpage-desktop", { fullPage: true });
 
   // Mobile viewport pass
@@ -111,12 +126,14 @@ const run = async () => {
   await mob.waitForTimeout(400);
   await shot(mob, "21-mobile-menu");
   await mob.getByRole("button", { name: "Close menu" }).click();
+  await primePage(mob);
   await shot(mob, "22-mobile-full", { fullPage: true });
 
   // Tablet
   await mob.setViewportSize({ width: 768, height: 1024 });
   await mob.reload({ waitUntil: "networkidle" });
   await mob.waitForTimeout(1000);
+  await primePage(mob);
   await shot(mob, "30-tablet-full", { fullPage: true });
 
   // Reduced motion pass

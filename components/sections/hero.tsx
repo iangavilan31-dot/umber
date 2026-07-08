@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { m, useInView, useReducedMotion, EASE_OUT, Reveal } from "@/components/motion";
+import { m, useInView, useReducedMotion, EASE_OUT } from "@/components/motion";
 import { Container, CtaLink, DemoTag, Eyebrow } from "@/components/ui";
 
 type Stage = "old" | "scan" | "new" | "metrics";
@@ -79,7 +79,7 @@ function NewSite({ withBars }: { withBars: boolean }) {
         </div>
       ) : (
         <div className="flex items-center gap-2 border-t border-white/10 px-4 py-2.5">
-          <span className="text-[7.5px] text-[#a39c94]">★★★★★ rated locally · Same-week estimates</span>
+          <span className="text-[7.5px] text-[#a39c94]">Licensed &amp; insured · Same-week estimates</span>
         </div>
       )}
     </div>
@@ -92,7 +92,9 @@ function BrowserDemo() {
   const inView = useInView(ref, { amount: 0.4 });
   const prefersReduced = useReducedMotion();
   const [mounted, setMounted] = useState(false);
-  const [stage, setStage] = useState<Stage>("old");
+  // Lead with craft: the first frame a visitor sees is the finished redesign,
+  // not the strawman. The loop then tells the before→after story from there.
+  const [stage, setStage] = useState<Stage>("new");
   // Reduced-motion pins the demo to its final state — but only after mount,
   // so server and client first paint identically (no hydration mismatch).
   const reduced = mounted && prefersReduced;
@@ -117,7 +119,7 @@ function BrowserDemo() {
 
   return (
     <div ref={ref} className="relative">
-      <div className="absolute -right-2 -top-3 z-10">
+      <div className="absolute -top-3 right-4 z-10">
         <DemoTag />
       </div>
       <div className="card-edge overflow-hidden rounded-[20px] bg-surface-1">
@@ -215,36 +217,31 @@ export function Hero() {
       />
       <Container className="relative">
         <div className="grid items-center gap-14 pb-24 pt-36 md:pb-28 md:pt-44 lg:grid-cols-[1.05fr_1fr]">
+          {/* Above-the-fold: render instantly (no gated reveal) so the craft lands in the first frame. */}
           <div className="flex flex-col items-start gap-6">
-            <Reveal>
-              <Eyebrow>Web design &amp; development studio</Eyebrow>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <h1 className="max-w-[16ch] text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-                A website that works as hard as you do.
-              </h1>
-            </Reveal>
-            <Reveal delay={0.16}>
-              <p className="max-w-[46ch] text-[1.125rem] leading-relaxed text-ink-2">
-                We design and build custom websites for local businesses — sites that earn trust at
-                first glance and turn visitors into calls, quotes, and booked work.
-              </p>
-            </Reveal>
-            <Reveal delay={0.24}>
-              <div className="flex flex-wrap items-center gap-3">
-                <CtaLink href="#demo" variant="pill">
-                  See the demo review
-                </CtaLink>
-                <CtaLink href="#book" variant="ghost">
-                  Book a 20-minute call
-                </CtaLink>
-              </div>
-            </Reveal>
+            <Eyebrow>Web design &amp; development studio</Eyebrow>
+            <h1 className="max-w-[16ch] text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+              A website that works as hard as you do.
+            </h1>
+            <p className="max-w-[46ch] text-[1.125rem] leading-relaxed text-ink-2">
+              We design and build custom websites for local businesses — sites that earn trust at
+              first glance and turn visitors into calls, quotes, and booked work.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <CtaLink href="#book" variant="pill">
+                Book a 20-minute call
+              </CtaLink>
+              <CtaLink href="#demo" variant="ghost">
+                See the demo review
+              </CtaLink>
+            </div>
+            <p className="text-[0.875rem] text-ink-3">
+              Free homepage concept, no obligation. Most projects run{" "}
+              <span className="text-ink-2">$3,000–$8,000</span>.
+            </p>
           </div>
 
-          <Reveal delay={0.15}>
-            <BrowserDemo />
-          </Reveal>
+          <BrowserDemo />
         </div>
       </Container>
     </div>

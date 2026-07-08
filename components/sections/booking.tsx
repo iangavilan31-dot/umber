@@ -84,7 +84,7 @@ export function Booking() {
                     name="name"
                     required
                     autoComplete="name"
-                    className="h-12 rounded-xl border border-line bg-surface-1 px-4 text-[0.9375rem] placeholder:text-ink-3 focus:border-line-2"
+                    className="h-12 rounded-xl border border-line-2 bg-surface-1 px-4 text-[0.9375rem] text-ink placeholder:text-ink-3 focus:border-accent/60"
                     placeholder="Sam Carter"
                   />
                 </div>
@@ -98,19 +98,19 @@ export function Booking() {
                     type="email"
                     required
                     autoComplete="email"
-                    className="h-12 rounded-xl border border-line bg-surface-1 px-4 text-[0.9375rem] placeholder:text-ink-3 focus:border-line-2"
+                    className="h-12 rounded-xl border border-line-2 bg-surface-1 px-4 text-[0.9375rem] text-ink placeholder:text-ink-3 focus:border-accent/60"
                     placeholder="sam@yourbusiness.com"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="book-website" className="text-[0.8438rem] font-medium text-ink-2">
-                    Your website <span className="font-normal text-ink-3">(if you have one)</span>
+                    Your website <span className="font-normal text-ink-2">(if you have one)</span>
                   </label>
                   <input
                     id="book-website"
                     name="website"
                     autoComplete="url"
-                    className="h-12 rounded-xl border border-line bg-surface-1 px-4 text-[0.9375rem] placeholder:text-ink-3 focus:border-line-2"
+                    className="h-12 rounded-xl border border-line-2 bg-surface-1 px-4 text-[0.9375rem] text-ink placeholder:text-ink-3 focus:border-accent/60"
                     placeholder="yourbusiness.com"
                   />
                 </div>
@@ -118,7 +118,7 @@ export function Booking() {
                   type="submit"
                   className="mt-2 inline-flex h-12 items-center justify-center rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-canvas transition-[transform,background-color] duration-150 hover:bg-white active:scale-[0.97]"
                 >
-                  Book the call
+                  Request my call
                 </button>
                 <p className="text-center text-[0.8125rem] text-ink-3">
                   Three fields, that's it. Or email{" "}

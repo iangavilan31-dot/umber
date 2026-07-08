@@ -168,18 +168,13 @@ export function ReviewDemo() {
                             </span>
                           </span>
                         </div>
-                        <div className="flex items-center gap-3">
-                          <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/8">
-                            <m.div
-                              className="h-full rounded-full bg-accent"
-                              initial={reduced ? false : { width: "4%" }}
-                              animate={{ width: `${r.room}%` }}
-                              transition={{ duration: 0.5, ease: EASE_OUT, delay: reduced ? 0 : i * 0.07 }}
-                            />
-                          </div>
-                          <span className="tnum w-24 shrink-0 text-right text-[0.75rem] text-ink-2">
-                            room to improve
-                          </span>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                          <m.div
+                            className="h-full rounded-full bg-accent"
+                            initial={reduced ? false : { width: "4%" }}
+                            animate={{ width: `${r.room}%` }}
+                            transition={{ duration: 0.5, ease: EASE_OUT, delay: reduced ? 0 : i * 0.07 }}
+                          />
                         </div>
                       </li>
                     ))}

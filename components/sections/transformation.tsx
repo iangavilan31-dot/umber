@@ -109,7 +109,6 @@ function AfterDental() {
           </span>
           <span className="text-[0.75em] font-medium text-[#2e7d5b]">or call (555) 014-2200</span>
         </div>
-        <span className="text-[0.62em] text-[#8a978e]">★★★★★ 4.9 from local patients</span>
       </div>
       <div className="grid grid-cols-3 gap-px border-t border-[#e6ebe7] bg-[#e6ebe7]">
         {["Cleanings & exams", "Implants & crowns", "Kids welcome"].map((s) => (
@@ -208,11 +207,11 @@ export function Transformation() {
                 <BeforeDental />
               </div>
 
-              {/* Labels */}
-              <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-white/90 backdrop-blur-sm">
+              {/* Labels — pinned to vertical mid-edges, clear of both mock header and footer */}
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-2.5 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-white/90 shadow-sm backdrop-blur-sm">
                 Before
               </span>
-              <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-white/90 backdrop-blur-sm">
+              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 px-2.5 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.06em] text-white/90 shadow-sm backdrop-blur-sm">
                 After
               </span>
 
