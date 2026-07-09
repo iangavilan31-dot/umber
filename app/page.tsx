@@ -1,13 +1,11 @@
 import { Nav } from "@/components/sections/nav";
 import { Hero } from "@/components/sections/hero";
-import { Proof } from "@/components/sections/proof";
-import { Why } from "@/components/sections/why";
+import { Inspect } from "@/components/sections/inspect";
+import { Statement } from "@/components/sections/statement";
 import { Transformation } from "@/components/sections/transformation";
+import { Timeline } from "@/components/sections/timeline";
 import { Projects } from "@/components/sections/projects";
 import { Work } from "@/components/sections/work";
-import { ReviewDemo } from "@/components/sections/review-demo";
-import { Process } from "@/components/sections/process";
-import { Tech } from "@/components/sections/tech";
 import { Faq } from "@/components/sections/faq";
 import { Booking } from "@/components/sections/booking";
 import { Footer } from "@/components/sections/footer";
@@ -23,21 +21,20 @@ export default function Home() {
       </a>
       <Nav />
       <main id="main">
-        {/* Spectacle + promise */}
+        {/* Cover — air */}
         <Hero />
-        <Proof />
-        {/* The problem */}
-        <Why />
-        {/* The fix — hands-on, across industries, then real live proof */}
+        {/* Immersive: take the work apart (the signature) */}
+        <Inspect />
+        {/* Quiet thesis */}
+        <Statement />
+        {/* Interactive before/after */}
         <Transformation />
+        {/* The redesign, watched */}
+        <Timeline />
+        {/* Concepts, then real shipped work */}
         <Projects />
         <Work />
-        {/* Try it yourself */}
-        <ReviewDemo />
-        {/* How it works, what's under the hood */}
-        <Process />
-        <Tech />
-        {/* Objections handled, then convert */}
+        {/* Straight answers, then convert */}
         <Faq />
         <Booking />
       </main>

@@ -154,7 +154,7 @@ export function Transformation() {
   };
 
   return (
-    <Section id="transformation" ariaLabel="Interactive website transformation" className="bg-surface-1/40">
+    <Section id="transformation" ariaLabel="Interactive website transformation" className="bg-surface-1">
       <Container className="flex flex-col items-center gap-12">
         <Reveal>
           <SectionHeading
@@ -218,7 +218,7 @@ export function Transformation() {
               {/* Divider + handle */}
               <div
                 aria-hidden
-                className="absolute inset-y-0 w-px bg-white/70"
+                className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgba(33,29,24,0.15)]"
                 style={{ left: `${pos}%` }}
               />
               <div

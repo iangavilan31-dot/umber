@@ -18,9 +18,13 @@ One place for everything. Never repeated elsewhere. GYAT run started 2026-07-08.
   reduced-motion accessible, Lighthouse-optimized.
   **Gate:** 10-persona review panel iterated until all ≥9.5/10, backed by 3 blind adversarial
   critics ≥90/100 → `docs/GRADES.md`. No deploy under the gate.
-- **DESIGN NOTE** — Dark warm-charcoal + Inter (Linear/Stripe/Vercel restraint) per explicit
-  brief — locked exception to the baby-blue house default. Banned list still applies:
-  no neon-cyan holo, no scanlines, no mono microtype, no fake urgency, no template feel.
+- **DESIGN NOTE (updated S03 — see DECISIONS D-012)** — Identity PIVOTED from the original
+  dark warm-charcoal to a **light warm-editorial** aesthetic per Ian's new master prompt:
+  warm off-white paper (`#f4f0e7`) + soft-stone bands + warm charcoal ink (`#211d18`) + ONE
+  restrained accent = deep **forest green** (`#3a5a41`); **Fraunces** display serif for poster
+  headlines + Inter for body; minimal borders, near-zero shadow, no glass/glow (Aesop/Kinfolk
+  register). Banned list still applies (no neon-cyan holo, no scanlines, no fake urgency, no
+  template feel). Signatures: Blueprint Mode, hero live-rebuild, Design Timeline (D-013).
 
 ## Identity
 
@@ -60,6 +64,10 @@ self-serve review demo (Demo-labeled), booking near the hero. All proof honest (
 
 1. ~~Phase 5 build~~ **DONE (S02)**: all sections wired in `app/page.tsx` and rendering
    (:5129, desktop + mobile, zero console errors). Added `work.tsx` (real live-work proof).
-2. Phase 6 gate — 10 personas ≥9.5 + 3 blind critics ≥90 → `docs/GRADES.md` (NOT run yet).
-3. Before deploy / real traffic: wire conversion (domain + inbox + form backend; the booking
+2. ~~S05 master-directive section loop~~ **DONE (2026-07-08)**: all six sections (Hero/Nav/
+   Portfolio/Process/Contact/Footer) perfected + per-section review panels in `docs/GRADES.md`.
+   See DECISIONS D-019/D-020.
+3. Phase 6 gate — 3 blind adversarial critics ≥90 (fresh agents) → `docs/GRADES.md` (NOT run yet;
+   the S05 panels were in-session, not blind).
+4. Before deploy / real traffic: wire conversion (domain + inbox + form backend; the booking
    form is `mailto:`-only), confirm FAQ pricing, confirm name/domain. See DECISIONS D-009/D-010.

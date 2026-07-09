@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Container, Section, SectionHeading, Card } from "@/components/ui";
 import { Reveal } from "@/components/motion";
+import { Annotation } from "@/components/blueprint";
 
 function Icon({ path }: { path: ReactNode }) {
   return (
@@ -69,7 +70,13 @@ export function Why() {
             tag="It's rarely one big thing. It's a handful of quiet problems that add up — and every one of them is fixable."
           />
         </Reveal>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Annotation
+            label="Grid · 3 cols · 16px gutter"
+            detail="Equal-height cards · scannable at a glance"
+            align="right"
+            className="-top-9 right-0"
+          />
           {REASONS.map((r, i) => (
             <Reveal key={r.title} delay={(i % 3) * 0.08}>
               <Card className="flex h-full flex-col gap-3 p-6 hover:bg-surface-2">

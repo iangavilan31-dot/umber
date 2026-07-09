@@ -34,3 +34,85 @@
   Resend) before it converts. (2) Confirm FAQ pricing ($1.5k / $3–8k / $99·mo). (3) Acquire
   umberstudio.com + confirm name. (4) OK to feature Leah Gavilan as studio work? (5) Run the
   blind-critic gate, then deploy.
+
+## 2026-07-08 — Session 03 (Opus 4.8) — EDITORIAL REDESIGN (identity pivot)
+- Ian issued a NEW master prompt that explicitly reverses the dark identity: calm, timeless,
+  **editorial** aesthetic. Treated the latest explicit instruction as the winning goal-lock and
+  pivoted the whole visual language (see **D-012/D-013/D-014**). Content kept (honest, good);
+  only the *look* + signature interactions changed.
+- **Foundation rewritten:** `globals.css` (warm-paper/stone/charcoal tokens + forest-green
+  accent + Fraunces `.font-display` + Blueprint-mode CSS), `layout.tsx` (added Fraunces via
+  next/font, light theme-color, `BlueprintProvider`), `ui.tsx` (serif SectionHeading, editorial
+  Eyebrow with rule, charcoal→green CTA hover, hairline `.card`).
+- **New signatures:** `blueprint.tsx` (Blueprint Mode: nav toggle + "B" key, 12-col grid overlay,
+  `Annotation`/`Dimension`, legend), reworked `hero.tsx` (persistent-skeleton "live rebuild" +
+  scroll parallax + blueprint annotations), new `timeline.tsx` (sticky scroll-scrubbed 5-stage
+  redesign artboard), new `statement.tsx` (poster thesis band), rebuilt editorial `footer.tsx`.
+  Blueprint annotations also added to `why.tsx` + `booking.tsx`.
+- **Fixes:** dark-only utilities that went invisible on paper (`bg-white/10` bar tracks →
+  `bg-ink/10`, slider divider, hover borders); darkened `--ink-3` to hold AA (~4.8:1); hydration
+  guard for `useReducedMotion` in hero + timeline.
+- **QA (`scripts/shoot.mjs`, reused running :5129):** `tsc` clean; CLEAN console across
+  desktop/tablet/mobile/reduced-motion; real-click tests pass (slider drag, review-demo run, FAQ,
+  booking fill, mobile menu); Blueprint + Timeline captured. Shots in `docs/qa/`. Did NOT
+  `next build` (shared `.next` with another chat's dev server).
+- **Next / open for Ian:** unchanged conversion items (domain + inbox + form backend, confirm
+  pricing/name, Leah OK?) — still the blockers to going live. Formal 10-persona/3-critic gate not
+  yet run. Update the vault entity + GYAT identity note if the pivot is confirmed.
+
+## 2026-07-08 — Session 04 (Opus 4.8) — "EDITORIAL ENGINEERING" rebuild
+- Ian's verdict on S03: "a beautiful template," not a studio site — same-weight blocks, explaining not
+  demonstrating, safe type; and Blueprint mode felt like Figma dev-mode. Accepted; rebuilt the
+  structure/type/rhythm rather than polishing. See **D-015..D-018** + new **`DESIGN_DNA.md`**.
+- **Type:** dropped Fraunces+Inter (AI-tell) → **Instrument Serif + Instrument Sans**. `globals.css`,
+  `layout.tsx`, `ui.tsx` reworked (editorial scale, asymmetric `SectionHeading`, small-caps `.label`,
+  varied `Section` rhythm, CSS masked-reveal).
+- **Hero:** rebuilt as an art-directed editorial cover — masthead labels, massive serif headline
+  (`clamp … 8rem`), offset supporting matter, one masked line-reveal beat. No demo in the hero.
+- **Inspect (`sections/inspect.tsx`)** — the signature, replacing Blueprint. Full-bleed dark scene:
+  "This is a site we built. Take it apart." + 3 client-language lenses on a specimen — Attention
+  (eye-path), Conversion (decision-point chips), Performance (old-red→new-green metrics). Removed the
+  old global `BlueprintProvider`/toggle.
+- **Cut the card blocks:** removed Why/Proof/Tech/Process/ReviewDemo from the page (files kept). Leaner
+  order Hero→Inspect→Statement→Transformation→Timeline→Projects→Work→FAQ→Booking→Footer. Fixed dead
+  footer/nav anchors.
+- **QA:** `tsc` clean; `scripts/shoot.mjs` CLEAN (desktop/mobile/reduced-motion + real-click lens
+  switch, slider drag, FAQ, booking). Fixed a lens-legibility bug (transparent labels → solid chips +
+  heavier dim veil). Shots in `docs/qa/`. No `next build` (shared `.next`).
+- **Next (queued, inherit the DNA):** Projects → horizontal concept gallery; Transformation → cinematic
+  before/after dissolve (not just a slider); Timeline + Work art-direction; nav dark-awareness over the
+  Inspect band. Then the conversion wiring + formal critic gate. Ian to react to the new direction.
+
+## 2026-07-08 — Session 05 (Fable 5) — Master-directive section loop
+- Ian issued the formalized MASTER DIRECTIVE (multi-role agency; research; conversion-first;
+  perfect ONE section at a time — Hero → Nav → Portfolio → Process → Contact → Footer — with a
+  blind review after each). Treated as the standing contract on top of `DESIGN_DNA.md`; executed
+  all six sections. Reviews logged per-section in **`docs/GRADES.md`** (S05 block). See D-019/D-020.
+- **Hero:** 3 tapering poster lines (fill 54%→84–94% of the measure), italic *trust* pivot, stepped
+  last line, green full stop, hairline-anchored support column, dual-axis type clamp
+  (`clamp(3rem, min(12vw,16.5svh), 9.75rem)`) so the cover self-fits ≥900px viewports; CTA above
+  the fold at every tested height (720/900/812).
+- **Nav:** theme-aware — paper-on-void glass + inverted CTA pill over `data-nav-theme="dark"`
+  bands (Inspect); verified all 4 states with real Playwright scroll.
+- **Portfolio:** killed the double card-grid. Projects = full-bleed horizontal snap rail (native
+  scroll; concept panels rebuilt at container-query scale with real site hierarchy; "before" as an
+  evidence footnote; tnum counter + reduced-motion-aware prev/next; panels align to the Container
+  edge). Work = quiet typographic index rows ("● Live" accent, whole-row links). Shared specimen
+  primitives → `components/specimen.tsx`. Tech chips cut.
+- **Process (Timeline):** fixed stale `var(--font-fraunces)` (removed font → Georgia fallback);
+  System artboard rebuilt from scattered-corners into a 4-quadrant printed spec sheet.
+- **Contact (Booking):** fixed invisible-label CTA hover (`hover:bg-white` relic → accent); serif
+  display heading w/ italic *free* + text-balance; DNA radii (4/8px); reply-time promise moved
+  before submit.
+- **Footer:** removed fake serif weights (`font-[440]/[520]` on single-weight Instrument Serif);
+  added the poster-scale "Umber Studio." close (bookends the cover), curly apostrophe.
+- **QA:** `tsc` clean; canonical `scripts/shoot.mjs` CLEAN (desktop/mobile/reduced-motion, real
+  clicks: lenses, slider drag, timeline scrub, FAQ, booking fill, mobile menu, rail buttons). New
+  helper `scripts/shot-section.mjs` (per-section desktop+mobile captures → docs/qa/wip/).
+  **Environment lessons (D-020):** hidden preview tab fires no scroll events + screenshot hangs →
+  Playwright only for scroll QA; fullPage priming needed human pacing (90ms steps shot blank
+  reveals — Reveal was always `once:true`, false alarm; primePage now 0.6·viewport @ 400ms).
+- **Still open for Ian (unchanged blockers):** D-009 conversion wiring (umberstudio.com + real
+  inbox + form backend), pricing confirm (D-010), Leah-as-studio-work OK, then the formal
+  3-blind-critic gate (fresh agents) before deploy. Transformation cinematic-dissolve idea from
+  S04 remains queued (slider is solid; not re-touched this pass).

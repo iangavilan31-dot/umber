@@ -43,3 +43,75 @@
 - **D-011 (2026-07-08, S02)** Reused the running :5129 dev server (owned by another chat) per
   the workspace port rule instead of starting a second copy; QA done by fetching it + headless
   screenshots (borrowed gavika's playwright-core, no dep added to umber).
+- **D-012 (2026-07-08, S03) — IDENTITY PIVOT (supersedes D-003).** Ian issued a new master
+  prompt explicitly overriding the dark warm-charcoal identity: *"Avoid the current dark brown /
+  orange palette. Instead create a calm, timeless, editorial aesthetic."* Latest explicit
+  instruction wins over the earlier goal-lock. New identity: **warm off-white paper** (`--canvas
+  #f4f0e7`) + soft-stone bands (`--surface-1..3`) + **warm charcoal ink** (`#211d18`) + ONE
+  restrained accent = **deep forest green** (`--accent #3a5a41`). Typography is now the primary
+  element: **Fraunces** (warm high-contrast editorial serif, `.font-display`, incl. italic) for
+  oversized poster headlines, **Inter** for body/UI. Minimal borders (hairlines), near-zero
+  shadow, no glass, no glow — the Aesop/Kinfolk register the brief's reference list points to.
+  Umber = an earth pigment, so warm-paper + earth-green still honours the name. Token *names*
+  were kept (canvas/surface/ink/accent/line) so the recolor propagated; only values flipped +
+  typography/rhythm reworked. `viewport.themeColor` → `#f4f0e7`.
+- **D-013 (2026-07-08, S03)** Added three award-tier signature interactions the brief asked for:
+  (1) **Hero "live rebuild"** — a persistent skeleton whose fidelity climbs through
+  before→structure→type→system→live on a timer (pauses off-screen, pins to final under
+  reduced-motion), landing on a *light* modern mock consistent with the new aesthetic;
+  (2) **Blueprint Mode** (`components/blueprint.tsx`) — a global nav toggle (+ "B" key) that flips
+  the whole page into an annotated technical view: a fixed 12-col grid overlay, spacing/hierarchy/
+  contrast/CTA annotations, and a floating legend. Driven by `data-blueprint` on <html> so
+  annotations sit inertly in the DOM (no layout shift) and only draw when on;
+  (3) **Design Timeline** (`components/sections/timeline.tsx`) — a sticky scroll-scrubbed artboard
+  moving a fictional café through Current→Analysis→Wireframe→System→Final. Also added an editorial
+  **Statement** band (`statement.tsx`, "Trust is built in the first five seconds") and rebuilt the
+  footer as an editorial close — both echo the hero's five-seconds motif.
+- **D-014 (2026-07-08, S03)** Hydration guard: `useReducedMotion()` resolves synchronously on the
+  first client render, so branching JSX on it directly mismatches the server. Timeline + Hero now
+  gate it behind a `mounted` flag (the codebase's existing `motion.tsx` pattern). Caught by the
+  reduced-motion pass in `scripts/shoot.mjs`. QA is CLEAN across desktop/tablet/mobile/reduced-
+  motion + real-click tests; `tsc` clean. Did NOT run `next build` — the :5129 dev server is owned
+  by another chat and shares `.next`.
+- **D-015 (2026-07-08, S04) — "editorial engineering" direction (Ian: S03 was "a beautiful
+  template").** Verdict accepted, not defended: same-weight card blocks, explain-not-demonstrate,
+  safe type. Adopted a Creative-Director brief + `DESIGN_DNA.md` (immutable rules) as the standing
+  constitution. Rules that now bind: type carries the design; compose asymmetrically (never centered
+  heading over an even card grid); vary rhythm deliberately (air → immersive → quiet → interactive);
+  one focal point per screen; demonstrate over explain; max two accents; one primary CTA per view.
+- **D-016 (2026-07-08, S04) — type system swap.** Dropped Fraunces + Inter (both now read as
+  AI-generated-site tells, per Ian). New pairing = **Instrument Serif** (display, high-contrast
+  editorial, incl. italic — used huge/sparingly) + **Instrument Sans** (text/UI). Distinctive,
+  proven, not an AI cliché. Labels are small-caps sans (Ian's mono-microtype ban still holds).
+- **D-017 (2026-07-08, S04) — Blueprint → "Inspect" (rebuilt).** The old grid+coordinate overlay
+  read as Figma dev-mode (for developers, not clients). Replaced with `components/sections/inspect.tsx`:
+  a full-bleed dark "take the work apart" scene on a real specimen with three client-language lenses —
+  **Attention** (animated eye-path), **Conversion** (labelled decision points + why), **Performance**
+  (old-red → new-green targets). Every annotation answers "why this earns trust / converts," never
+  "12-col grid." Removed the global `BlueprintProvider`/nav toggle. `blueprint.tsx` + `why.tsx` are now
+  unused (kept on disk; not rendered).
+- **D-018 (2026-07-08, S04) — cut the card blocks, leaner page.** Removed Why (6 cards), Proof (niche
+  chips), Tech (6-cell grid), Process (8-step list, duplicated by the visual Timeline), and the fake
+  ReviewDemo from `page.tsx`. New order: Hero(cover) → Inspect(dark) → Statement → Transformation →
+  Timeline → Projects(concepts) → Work(real) → FAQ → Booking → Footer. Files kept for possible reuse.
+  Hero rebuilt as an art-directed editorial cover (masthead labels + massive Instrument Serif headline +
+  offset supporting matter + one CSS masked-reveal beat, fails open). Footer/nav anchors updated.
+  QA CLEAN (tsc + shoot desktop/mobile/reduced-motion, real-click lens/slider/faq/booking). Still NOT
+  art-directed this pass (inherit the new DNA, queued next): Projects→horizontal gallery, Transformation→
+  cinematic dissolve, Timeline + Work polish, nav dark-awareness over the Inspect band.
+- **D-019 (2026-07-08, S05) — master-directive section loop.** Ian issued the formalized master
+  directive (multi-role agency, research-grounded, conversion-first, one-section-at-a-time with blind
+  reviews — order Hero→Nav→Portfolio→Process→Contact→Footer). Executed as S05; per-section panels in
+  `docs/GRADES.md`. Key changes: hero to true poster scale (fill 54%→84–94% of measure, dual-axis clamp
+  `min(12vw,16.5svh)` so the cover self-fits ≥900px viewports); theme-aware nav (flips paper-on-void over
+  `data-nav-theme="dark"` bands, CTA inverts); Projects→full-bleed horizontal snap rail (native scroll,
+  concept big + "before" as evidence footnote, honest labels; shared primitives in
+  `components/specimen.tsx`); Work→typographic index rows; Timeline System-stage rebuilt as a spec sheet;
+  Booking editorialized; Footer poster-scale close. Bugs killed: booking CTA hover-to-white (invisible
+  label), stale `--font-fraunces` var (Georgia fallback), fake serif weights `font-[440]/[520]`.
+- **D-020 (2026-07-08, S05) — QA-environment lessons (bind future sessions).** (1) The hidden preview
+  tab fires NO scroll events (and screenshot times out) — scroll-driven behavior MUST be verified via
+  Playwright (`scripts/shoot.mjs` / `scripts/shot-section.mjs`), never preview-tab eval. (2) fullPage
+  captures need human-paced priming: 90ms scroll steps race the IntersectionObserver and shoot blank
+  reveals (false alarm this session — `Reveal` was always `once:true` and correct); shoot.mjs primePage
+  now steps 0.6·viewport @400ms.

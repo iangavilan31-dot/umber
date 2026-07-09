@@ -1,18 +1,17 @@
-import { Container, Section, SectionHeading, Chip, DemoTag } from "@/components/ui";
-import { Reveal } from "@/components/motion";
+"use client";
 
-function ArrowBadge() {
-  return (
-    <span
-      aria-hidden
-      className="absolute left-1/2 top-1/2 z-10 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-line-2 bg-canvas text-ink"
-    >
-      <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M5 12h14m-6-6 6 6-6 6" />
-      </svg>
-    </span>
-  );
-}
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Container, Section, Eyebrow, DemoTag } from "@/components/ui";
+import { Reveal } from "@/components/motion";
+import { Specimen, PANEL_FONT } from "@/components/specimen";
+
+/*
+  Featured concepts as a horizontal editorial gallery — one large art-directed panel per
+  industry, user-scrolled (native snap, never hijacked). Each panel shows the concept big
+  and the "before" small: the magazine way round. Honest labeling throughout (D-007).
+*/
+
+/* ---------- The "before" insets — deliberately dated, kept small ---------- */
 
 function LawBefore() {
   return (
@@ -26,24 +25,6 @@ function LawBefore() {
         <span className="border border-[#6b1f1f] px-1.5 py-0.5 text-[5.5px] font-bold">HOME</span>
         <span className="border border-[#6b1f1f] px-1.5 py-0.5 text-[5.5px]">ATTORNEYS</span>
         <span className="border border-[#6b1f1f] px-1.5 py-0.5 text-[5.5px]">CONTACT US</span>
-      </div>
-    </div>
-  );
-}
-function LawAfter() {
-  return (
-    <div aria-hidden className="flex h-full flex-col bg-[#101623] p-2.5 text-[#eef1f6]">
-      <div className="flex items-center justify-between">
-        <span className="text-[7.5px] font-semibold">Harlan &amp; Reyes</span>
-        <span className="rounded-full bg-white px-1.5 py-0.5 text-[6px] font-semibold text-[#101623]">Free consult</span>
-      </div>
-      <span className="mt-2 max-w-[14ch] text-[10px] font-semibold leading-tight tracking-[-0.01em]">
-        Clear answers when it matters most.
-      </span>
-      <div className="mt-auto flex gap-1">
-        {["Injury", "Family", "Estates"].map((p) => (
-          <span key={p} className="rounded-md bg-white/10 px-1.5 py-0.5 text-[6px]">{p}</span>
-        ))}
       </div>
     </div>
   );
@@ -64,23 +45,6 @@ function HvacBefore() {
     </div>
   );
 }
-function HvacAfter() {
-  return (
-    <div aria-hidden className="flex h-full flex-col bg-[#f4f7fa] p-2.5 text-[#152230]">
-      <div className="flex items-center justify-between">
-        <span className="text-[7.5px] font-semibold">Northwind Air</span>
-        <span className="rounded-full bg-[#1d5f9e] px-1.5 py-0.5 text-[6px] font-semibold text-white">Book service</span>
-      </div>
-      <span className="mt-2 max-w-[15ch] text-[10px] font-semibold leading-tight tracking-[-0.01em]">
-        Comfort on schedule, all year round.
-      </span>
-      <div className="mt-auto flex items-center gap-1.5 text-[6px] text-[#4b5c6c]">
-        <span className="rounded-md bg-white px-1.5 py-0.5 shadow-sm">Same-day repair</span>
-        <span className="rounded-md bg-white px-1.5 py-0.5 shadow-sm">Tune-ups</span>
-      </div>
-    </div>
-  );
-}
 
 function RestoBefore() {
   return (
@@ -96,117 +60,294 @@ function RestoBefore() {
     </div>
   );
 }
-function RestoAfter() {
+
+/* ---------- The concepts, at panel scale (em-driven, container-scaled) ---------- */
+
+function LawConcept() {
   return (
-    <div aria-hidden className="flex h-full flex-col bg-[#fbf7f0] p-2.5 text-[#2b201a]">
-      <div className="flex items-center justify-between">
-        <span className="text-[7.5px] font-semibold tracking-tight">Osteria Lume</span>
-        <span className="rounded-full bg-[#7a2e1d] px-1.5 py-0.5 text-[6px] font-semibold text-white">Reserve</span>
+    <Specimen url="harlan-reyes.example" dark font={PANEL_FONT}>
+      <div className="flex flex-1 flex-col bg-[#101623] px-[1.6em] pb-[1.3em] pt-[1em] text-[#eef1f6]">
+        <div className="flex items-center justify-between text-[0.62em]">
+          <span className="font-semibold tracking-[0.02em]">Harlan &amp; Reyes</span>
+          <span className="flex items-center gap-[1.6em] text-white/60">
+            <span>Injury</span><span>Family</span><span>Estates</span>
+            <span className="rounded-full bg-white px-[1.1em] py-[0.4em] font-semibold text-[#101623]">Free consult</span>
+          </span>
+        </div>
+        <div className="mt-auto flex flex-col gap-[0.55em] pb-[0.4em]">
+          <span className="text-[0.55em] font-medium uppercase tracking-[0.24em] text-[#9fb4d8]">Tri-county · 30 years</span>
+          <span className="max-w-[13ch] text-[1.7em] font-semibold leading-[1.05] tracking-[-0.015em]">
+            Clear answers when it matters most.
+          </span>
+          <div className="mt-[0.35em] flex items-center gap-[1em] text-[0.62em]">
+            <span className="rounded-full bg-white px-[1.2em] py-[0.5em] font-semibold text-[#101623]">Book a consultation</span>
+            <span className="text-white/65">or call (555) 014-3300</span>
+          </div>
+        </div>
+        <div className="flex items-center justify-between border-t border-white/10 pt-[0.8em] text-[0.56em] text-white/50">
+          <span>No fee unless we win — injury cases</span>
+          <span>Same-week appointments</span>
+        </div>
       </div>
-      <span className="mt-2 max-w-[14ch] text-[10px] font-semibold leading-tight tracking-[-0.01em]">
-        Dinner from 5pm. Menu changes weekly.
-      </span>
-      <div className="mt-auto grid grid-cols-3 gap-1">
-        <span className="h-4 rounded-sm bg-[#d8c4ae]" />
-        <span className="h-4 rounded-sm bg-[#b98d6f]" />
-        <span className="h-4 rounded-sm bg-[#8f5b44]" />
-      </div>
-    </div>
+    </Specimen>
   );
 }
 
-const PROJECTS = [
+function HvacConcept() {
+  return (
+    <Specimen url="northwindair.example" font={PANEL_FONT}>
+      <div className="flex flex-1 flex-col bg-[#f4f7fa] px-[1.6em] pb-[1.3em] pt-[1em] text-[#152230]">
+        <div className="flex items-center justify-between text-[0.62em]">
+          <span className="font-semibold">Northwind Air</span>
+          <span className="flex items-center gap-[1.6em] text-[#152230]/60">
+            <span>Repair</span><span>Install</span><span>Tune-ups</span>
+            <span className="rounded-full bg-[#1d5f9e] px-[1.1em] py-[0.4em] font-semibold text-white">Book service</span>
+          </span>
+        </div>
+        <div className="mt-auto flex flex-col gap-[0.55em] pb-[0.4em]">
+          <span className="w-fit rounded-full bg-[#1d5f9e]/10 px-[0.9em] py-[0.3em] text-[0.56em] font-medium text-[#1d5f9e]">
+            Same-day repair, most areas
+          </span>
+          <span className="max-w-[14ch] text-[1.7em] font-semibold leading-[1.05] tracking-[-0.015em]">
+            Comfort on schedule, all year round.
+          </span>
+          <div className="mt-[0.35em] flex items-center gap-[1em] text-[0.62em]">
+            <span className="rounded-full bg-[#1d5f9e] px-[1.2em] py-[0.5em] font-semibold text-white">Get a quote</span>
+            <span className="text-[#152230]/60">Upfront pricing — no surprises</span>
+          </div>
+        </div>
+        <div className="flex items-center justify-between border-t border-[#152230]/10 pt-[0.8em] text-[0.56em] text-[#152230]/55">
+          <span>★★★★★ 480 local reviews</span>
+          <span>Financing available</span>
+        </div>
+      </div>
+    </Specimen>
+  );
+}
+
+function RestoConcept() {
+  return (
+    <Specimen url="osterialume.example" font={PANEL_FONT}>
+      <div className="flex flex-1 flex-col bg-[#fbf7f0] px-[1.6em] pb-[1.3em] pt-[1em] text-[#2b201a]">
+        <div className="flex items-center justify-between text-[0.62em]">
+          <span className="font-serif text-[1.15em] tracking-tight">Osteria Lume</span>
+          <span className="flex items-center gap-[1.6em] text-[#2b201a]/60">
+            <span>Menu</span><span>Hours</span>
+            <span className="rounded-full bg-[#7a2e1d] px-[1.1em] py-[0.4em] font-semibold text-white">Reserve</span>
+          </span>
+        </div>
+        <div className="mt-auto flex flex-col gap-[0.55em] pb-[0.5em]">
+          <span className="max-w-[16ch] font-serif text-[1.7em] leading-[1.08] tracking-[-0.01em]">
+            Dinner from five. The menu changes weekly.
+          </span>
+          <div className="mt-[0.35em] flex items-center gap-[1em] text-[0.62em]">
+            <span className="rounded-full bg-[#7a2e1d] px-[1.2em] py-[0.5em] font-semibold text-white">Book a table</span>
+            <span className="text-[#2b201a]/60">Tonight’s menu — as a page, not a PDF</span>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-[0.6em] pt-[0.5em]">
+          <span className="h-[2.6em] rounded-[0.3em] bg-[#d8c4ae]" />
+          <span className="h-[2.6em] rounded-[0.3em] bg-[#b98d6f]" />
+          <span className="h-[2.6em] rounded-[0.3em] bg-[#8f5b44]" />
+        </div>
+      </div>
+    </Specimen>
+  );
+}
+
+/* ---------- Data ---------- */
+
+const CONCEPTS = [
   {
     name: "Harlan & Reyes Law",
     niche: "Law firm",
+    concept: <LawConcept />,
     before: <LawBefore />,
-    after: <LawAfter />,
-    opportunities: [
+    fixes: [
       "Consultation booking above the fold",
       "Practice-area pages people actually search for",
       "Authority without the legalese wall",
     ],
-    tech: ["Next.js", "Tailwind", "Vercel"],
   },
   {
     name: "Northwind Air",
     niche: "HVAC",
+    concept: <HvacConcept />,
     before: <HvacBefore />,
-    after: <HvacAfter />,
-    opportunities: [
+    fixes: [
       "One-tap call and booking on mobile",
       "Seasonal offers without the clutter",
       "Service-area pages for local search",
     ],
-    tech: ["Next.js", "TypeScript", "Vercel"],
   },
   {
     name: "Osteria Lume",
     niche: "Restaurant",
+    concept: <RestoConcept />,
     before: <RestoBefore />,
-    after: <RestoAfter />,
-    opportunities: [
+    fixes: [
       "Menu as real pages — no 14MB PDF",
       "Hours and reservations up front",
       "A site that looks like the food deserves",
     ],
-    tech: ["Next.js", "Tailwind", "Vercel"],
   },
 ];
 
+/* Rail geometry: panels snap to the container's left edge. The padding expression
+   matches the Container edge exactly at ≥1200px and falls back to the page gutter. */
+const RAIL_PAD = "max(1.5rem, calc(50vw - 568px))";
+
 export function Projects() {
+  const railRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+
+  const measure = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const pad = parseFloat(getComputedStyle(rail).paddingLeft);
+    const railLeft = rail.getBoundingClientRect().left;
+    const kids = Array.from(rail.querySelectorAll<HTMLElement>("[data-panel]"));
+    let best = 0;
+    let bestDist = Infinity;
+    kids.forEach((k, i) => {
+      const dist = Math.abs(k.getBoundingClientRect().left - railLeft - pad);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    setIndex(best);
+  }, []);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(measure);
+    };
+    rail.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      rail.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [measure]);
+
+  const go = (dir: 1 | -1) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const kids = Array.from(rail.querySelectorAll<HTMLElement>("[data-panel]"));
+    const next = Math.min(Math.max(index + dir, 0), kids.length - 1);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    kids[next]?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", inline: "start", block: "nearest" });
+  };
+
   return (
-    <Section id="work" ariaLabel="Featured concept work">
+    <Section id="work" ariaLabel="Featured concept work" className="overflow-hidden">
+      {/* Asymmetric lead: title left, honesty + controls right */}
       <Container className="flex flex-col gap-6">
         <Reveal>
-          <SectionHeading
-            eyebrow="Featured concepts"
-            title="The kind of work we do"
-            tag="Fictional businesses, real craft — concept redesigns that show how we think about the industries we serve. Your project starts with a free homepage concept just like these."
-          />
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="flex flex-col gap-6">
+              <Eyebrow>Featured concepts</Eyebrow>
+              <h2 className="font-display max-w-[14ch] text-[clamp(2.2rem,4.6vw,4.2rem)] leading-[1.02]">
+                Your industry, done <span className="font-display-italic">properly</span>.
+              </h2>
+            </div>
+            <div className="flex max-w-[38ch] flex-col gap-5 md:items-end md:text-right">
+              <p className="text-[0.9375rem] leading-relaxed text-ink-2">
+                Fictional names, honest craft — labeled concepts, not client work. Your project
+                starts the same way: a free homepage concept, no obligation.
+              </p>
+              <div className="flex items-center gap-3">
+                <span className="tnum label mr-2" aria-live="polite">
+                  {String(index + 1).padStart(2, "0")} / {String(CONCEPTS.length).padStart(2, "0")}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Previous concept"
+                  onClick={() => go(-1)}
+                  disabled={index === 0}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line-2 text-ink transition-colors duration-150 hover:border-ink/35 hover:bg-surface-1 disabled:cursor-default disabled:opacity-35 disabled:hover:border-line-2 disabled:hover:bg-transparent"
+                >
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M19 12H5m6-6-6 6 6 6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next concept"
+                  onClick={() => go(1)}
+                  disabled={index === CONCEPTS.length - 1}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-line-2 text-ink transition-colors duration-150 hover:border-ink/35 hover:bg-surface-1 disabled:cursor-default disabled:opacity-35 disabled:hover:border-line-2 disabled:hover:bg-transparent"
+                >
+                  <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
         </Reveal>
-        <p className="text-[0.8125rem] text-ink-3">
-          All three are labeled concepts, not client work — we'd rather show you honest examples than
-          invented results.
-        </p>
-        <div className="mt-4 grid gap-5 lg:grid-cols-3">
-          {PROJECTS.map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.08}>
-              <article className="card-edge group flex h-full flex-col gap-5 rounded-2xl p-5 transition-[transform,border-color] duration-200 ease-out hover:-translate-y-1 hover:border-line-2">
-                <div className="relative grid grid-cols-2 gap-2">
-                  <ArrowBadge />
-                  <div className="aspect-[4/3] overflow-hidden rounded-lg border border-line opacity-80">
-                    {p.before}
-                  </div>
-                  <div className="aspect-[4/3] overflow-hidden rounded-lg border border-line">
-                    {p.after}
-                  </div>
-                </div>
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-[1.125rem] font-semibold tracking-[-0.01em]">{p.name}</h3>
-                    <p className="text-[0.8438rem] text-ink-2">{p.niche}</p>
-                  </div>
-                  <DemoTag>Concept</DemoTag>
-                </div>
-                <ul className="flex flex-col gap-2">
-                  {p.opportunities.map((o) => (
-                    <li key={o} className="flex items-start gap-2.5 text-[0.9063rem] leading-snug text-ink-2">
-                      <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent" />
-                      {o}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-4">
-                  {p.tech.map((t) => (
-                    <Chip key={t}>{t}</Chip>
-                  ))}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
       </Container>
+
+      {/* The rail — full-bleed, native snap scroll, panels aligned to the Container edge */}
+      <div
+        ref={railRef}
+        tabIndex={0}
+        role="region"
+        aria-label="Concept gallery — scroll horizontally"
+        className="no-scrollbar mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:mt-14"
+        style={{ paddingLeft: RAIL_PAD, paddingRight: RAIL_PAD, scrollPaddingLeft: RAIL_PAD }}
+      >
+        {CONCEPTS.map((c, i) => (
+          <article
+            key={c.name}
+            data-panel
+            aria-label={`${i + 1} of ${CONCEPTS.length} — ${c.name}, ${c.niche} concept`}
+            className="w-[min(920px,88vw)] shrink-0 snap-start"
+          >
+            <div className="card overflow-hidden rounded-[var(--radius-frame)]">
+              <div className="grid lg:grid-cols-[1.55fr_1fr]">
+                {/* The concept, big and clean */}
+                <div className="border-b border-line bg-surface-1 p-4 sm:p-6 lg:border-b-0 lg:border-r">
+                  <div className="overflow-hidden rounded-[6px] shadow-[var(--shadow-soft)]">
+                    <div className="aspect-[16/10]">{c.concept}</div>
+                  </div>
+                </div>
+                {/* Matter — with the old site as a small evidence footnote */}
+                <div className="flex flex-col gap-5 p-6 lg:p-8">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="label mb-2">{c.niche}</p>
+                      <h3 className="font-display text-[1.75rem] leading-[1.05] tracking-[-0.01em]">{c.name}</h3>
+                    </div>
+                    <DemoTag>Concept</DemoTag>
+                  </div>
+                  <ul className="flex flex-col gap-2.5 border-t border-line pt-5">
+                    {c.fixes.map((o) => (
+                      <li key={o} className="flex items-start gap-2.5 text-[0.9375rem] leading-snug text-ink-2">
+                        <span aria-hidden className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent" />
+                        {o}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex items-end gap-4 pt-5">
+                    <div className="w-[150px] shrink-0 overflow-hidden rounded-[5px] border border-line-2 opacity-90">
+                      <div className="aspect-[4/3]">{c.before}</div>
+                    </div>
+                    <p className="pb-1 text-[0.8125rem] leading-relaxed text-ink-3">
+                      <span className="label mb-1 block text-[0.6875rem]">Before</span>
+                      What it replaced — and where the calls were being lost.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
     </Section>
   );
 }

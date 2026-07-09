@@ -55,7 +55,7 @@ export function ReviewDemo() {
   };
 
   return (
-    <Section id="demo" ariaLabel="Website review demo" className="bg-surface-1/40">
+    <Section id="demo" ariaLabel="Website review demo" className="bg-surface-1">
       <Container className="grid items-start gap-12 lg:grid-cols-[1fr_1.15fr]">
         <Reveal className="flex flex-col gap-6 lg:sticky lg:top-28">
           <SectionHeading
@@ -168,7 +168,7 @@ export function ReviewDemo() {
                             </span>
                           </span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-ink/10">
                           <m.div
                             className="h-full rounded-full bg-accent"
                             initial={reduced ? false : { width: "4%" }}

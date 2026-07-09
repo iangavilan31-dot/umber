@@ -1,18 +1,44 @@
 @import "tailwindcss";
 
+/*
+  UMBER STUDIO — editorial engineering system. See DESIGN_DNA.md (immutable rules).
+  Warm paper + charcoal ink + one forest accent. Instrument Serif (display) +
+  Instrument Sans (text). Type carries the design; whitespace is the primary element.
+*/
+
 :root {
-  --canvas: #0b0908;
-  --surface-1: #141110;
-  --surface-2: #1b1715;
-  --surface-3: #232019;
-  --ink: #edeae6;
-  --ink-2: #a8a29b;
-  --ink-3: #6e6862;
-  --accent: #e09e5c;
-  --accent-bright: #ecb37c;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.14);
-  --edge: rgba(255, 255, 255, 0.1);
+  /* Paper + stone */
+  --canvas: #f4f0e7;
+  --surface-1: #ece6d9;
+  --surface-2: #e4ddcc;
+  --surface-3: #dbd2be;
+
+  /* One immersive warm near-black band (a neutral, for rhythm contrast) */
+  --void: #17140f;
+  --void-2: #201b15;
+
+  /* Charcoal ink */
+  --ink: #211d18;
+  --ink-2: #575045; /* ~7:1 on paper */
+  --ink-3: #6f6656; /* ~4.8:1 on paper, holds AA */
+
+  /* The single accent — deep forest green */
+  --accent: #3a5a41;
+  --accent-bright: #4a7052;
+
+  /* Hairlines */
+  --line: rgba(33, 29, 24, 0.1);
+  --line-2: rgba(33, 29, 24, 0.18);
+  --edge: rgba(33, 29, 24, 0.06);
+
+  /* On the void band */
+  --line-void: rgba(244, 240, 231, 0.14);
+
+  /* Status (Performance lens only) */
+  --good: #4a7052;
+  --bad: #b25b46;
+
+  --shadow-soft: 0 1px 2px rgba(33, 29, 24, 0.04), 0 24px 60px -24px rgba(33, 29, 24, 0.22);
 }
 
 @theme inline {
@@ -20,6 +46,8 @@
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
+  --color-void: var(--void);
+  --color-void-2: var(--void-2);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
@@ -27,17 +55,20 @@
   --color-accent-bright: var(--accent-bright);
   --color-line: var(--line);
   --color-line-2: var(--line-2);
-  --font-sans: var(--font-inter);
-  --radius-control: 10px;
-  --radius-card: 16px;
-  --radius-frame: 20px;
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-instrument-sans);
+  --font-display: var(--font-instrument-serif);
+  --radius-control: 8px;
+  --radius-card: 4px;
+  --radius-frame: 10px;
 }
 
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
 }
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -48,38 +79,107 @@ body {
   background: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-feature-settings: "cv05", "cv11", "ss01";
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Editorial display face — Instrument Serif */
+.font-display {
+  font-family: var(--font-display), "Times New Roman", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-feature-settings: "liga" 1, "dlig" 1;
+}
+.font-display-italic {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+}
+
+/* Small-caps editorial label */
+.label {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
 }
 
 ::selection {
-  background: rgba(224, 158, 92, 0.3);
+  background: rgba(58, 90, 65, 0.22);
   color: var(--ink);
 }
-
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 3px;
 }
 
-/* Numbers always tabular */
 .tnum {
   font-variant-numeric: tabular-nums;
 }
 
-/* Hairline card with Framer-style top light-edge */
+/* Hide the scrollbar on user-scrolled rails (scroll itself stays native) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hairline panel */
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--canvas) 88%, white);
+  border-radius: var(--radius-card);
+}
+/* Back-compat alias */
 .card-edge {
   position: relative;
   border: 1px solid var(--line);
-  background: var(--surface-1);
+  background: color-mix(in oklab, var(--canvas) 88%, white);
 }
-.card-edge::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 1px;
-  border-radius: inherit;
-  background: linear-gradient(90deg, transparent, var(--edge) 30%, var(--edge) 70%, transparent);
-  pointer-events: none;
+
+.rule-top {
+  border-top: 1px solid var(--line);
+}
+
+/* Masked text-reveal — clip rising lines (used sparingly on headlines). CSS-driven
+   so it fails open: no-JS still animates, reduced-motion shows the finished line. */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}
+.rise > * {
+  display: block;
+  transform: translateY(112%);
+  animation: umb-rise 0.95s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+}
+@keyframes umb-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+/* Soft fade-up for secondary matter after the headline lands. */
+.fade-up {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: umb-fade 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98) forwards;
+}
+@keyframes umb-fade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise > *,
+  .fade-up {
+    transform: none;
+    opacity: 1;
+    animation: none;
+  }
 }

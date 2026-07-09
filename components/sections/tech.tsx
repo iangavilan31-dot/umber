@@ -12,7 +12,7 @@ const STACK = [
 
 export function Tech() {
   return (
-    <Section ariaLabel="Technology" className="border-y border-line bg-surface-1/40">
+    <Section ariaLabel="Technology" className="border-y border-line bg-surface-1">
       <Container className="flex flex-col gap-12">
         <Reveal>
           <SectionHeading

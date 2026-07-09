@@ -1,22 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Serif, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/motion";
 
-const inter = Inter({
+// Display — high-contrast editorial serif (single weight + italic), used huge and sparingly.
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+// Text/UI — clean neutral grotesk that pairs with Instrument Serif.
+const sans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Umber Studio — Custom websites for local businesses",
+  title: "Umber Studio — Websites that earn trust before you speak",
   description:
-    "We design and build custom websites that win local businesses more calls, more trust, and more booked work. Handcrafted by real people — strategy, design, and code.",
+    "An independent web design & development studio. We design and build custom websites for local businesses — handcrafted, fast, and entirely yours.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0908",
+  themeColor: "#f4f0e7",
 };
 
 export default function RootLayout({
@@ -25,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} h-full antialiased`}>
       <body className="min-h-full bg-canvas text-ink">
         <MotionProvider>{children}</MotionProvider>
       </body>

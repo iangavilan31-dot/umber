@@ -7,11 +7,12 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
+  useTransform,
   useInView,
 } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 
-export { m, useReducedMotion, useScroll, useSpring, useInView };
+export { m, useReducedMotion, useScroll, useSpring, useTransform, useInView };
 
 export const EASE_OUT = [0.21, 0.47, 0.32, 0.98] as const;
 
