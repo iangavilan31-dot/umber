@@ -24,9 +24,15 @@ NOT a SaaS marketing page. The site is the portfolio: every screen must make a s
 - Neutrals: `--canvas #f4f0e7` (warm paper) · stone bands `--surface-1/2/3` · ink `--ink #211d18`.
 - Accent 1 (primary): forest green `--accent #3a5a41` (+ `--accent-bright #4a7052`).
 - Accent 2 (structural): the charcoal ink itself (buttons, rules).
+- **Accent discipline (CD §8.1): green is a SIGNAL, never a theme.** Allowed roles only:
+  live-dots, links, focus rings, selection, the single CTA's hover state, thin progress
+  hairlines. Never washes, backgrounds, fills, or illustration color. ≤5% of any
+  viewport's pixels. The CTA's resting state is charcoal; green is the *response*.
 - One immersive **near-black warm** band (`#17140f`) is a *neutral*, used once for rhythm contrast
-  (the Inspect scene). Status red/green appear ONLY inside the Performance lens as good/bad signals.
+  (the Inspect scene — officially the **Plate section**, the magazine's dark gravure insert;
+  nothing else on the site is dark). Status red/green appear ONLY inside the Performance lens.
 - Banned: neon/cyan, glassmorphism, glow gradients, mono microtype, scanlines, fake urgency.
+  Full refuse-list annex: `docs/CREATIVE_DIRECTION.md` §3 (adopted verbatim).
 
 ## Typography (carries the design)
 - **Display = Instrument Serif** (`.font-display`), high-contrast editorial serif, incl. italic.
@@ -35,6 +41,11 @@ NOT a SaaS marketing page. The site is the portfolio: every screen must make a s
 - **Labels/eyebrows** — Instrument Sans, small-caps, 0.16em tracking, `--ink-3`. Never mono.
 - Scale (clamped): hero 3.2–7rem · section 2.2–4.2rem · body 1.0625–1.25rem · label 0.75rem.
 - Reading width ≤ 66ch for prose. Leading: display 0.98–1.05, body 1.6.
+- **Finishing layer (CD §8.6 — spec, not taste):** tabular figures (`tnum`) on every
+  stacked/aligned number; hanging punctuation on pull quotes; authored line breaks at
+  poster scale (widows are bugs); display italic never below 24px; self-hosted fonts with
+  size-adjusted fallback metrics (next/font default — keep it on); serif appears ≤6
+  times per page.
 
 ## Grid & composition
 - Max width 1200px (editorial can go to 1320 full-bleed). 12-col mental grid, gutter 24–32px.
@@ -46,6 +57,17 @@ NOT a SaaS marketing page. The site is the portfolio: every screen must make a s
 Sections must NOT be equal-weight stacked blocks. Alternate deliberately:
 `air (cover) → immersive (dark) → quiet statement → interactive → editorial → minimal`.
 Vertical space between sections varies (some 96px, some 200px+). One clear focal point per screen.
+- **Symmetry law (CD §8.2): asymmetry excites, symmetry reassures.** Asymmetric composition
+  is the default (Acts I–II); the decision act (Act III) gradually stabilizes toward
+  centered, symmetric, unhurried layouts. Never the reverse.
+- **Phone-first pacing budget (CD §8.3):** the offer is visible pre-scroll at 375px;
+  real clickable work lands within ~3 phone screens of the top; every act's key beat
+  within its first 2 phone screens; a sticky mobile CTA runs from Act II onward and
+  hides while the booking section is on screen (one primary CTA per viewport).
+- **Voice (CD §8.5): outcome register.** Headline matter promises the visitor's status
+  transformation (their business looking like the obvious choice); craft is the evidence
+  layer, never the promise. Client units (patients, calls, booked work) — never
+  "experiences." Zero self-adjectives a metric could replace.
 
 ## Components (one system)
 - **CTA:** one primary per viewport. Charcoal pill → warms to forest on hover. Ghost = hairline.
@@ -65,6 +87,13 @@ Every project — real or concept — is shown as a complete experience, never a
   Scope / Measured. "Measured" holds real numbers only; no invented metrics, ever.
 - **Folio rule**: editions are numbered ("Edition 01 · sector") — the catalogue line that
   makes work collectible. In-development work appears as a quiet numbered index, not cards.
+  **Folio vocabulary always carries a plain-language companion** (CD §8.8) — a civilian
+  must never meet a term like "Edition" without an adjacent plain word ("live project",
+  "in development") telling them what it is.
+- **The Colophon (CD §8.4 — signature):** the footer documents the site itself — what
+  it is set in, how it was built, by whom. Real facts only; performance numbers appear
+  ONLY when actually measured (CI/dated) — otherwise omitted. The site is the portfolio,
+  so the site publishes its own spec sheet.
 
 ## Inspect (the signature — NOT a dev overlay)
 An invited, museum-style "take the work apart" experience on a real specimen, in client language:

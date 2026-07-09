@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion";
    (everything above) to the visitor's business (everything below). */
 export function Statement() {
   return (
-    <section aria-label="The point of the craft" className="py-28 md:py-40">
+    <section id="point" aria-label="The point of the craft" className="py-28 md:py-40">
       <Container>
         <div className="mx-auto flex max-w-[46rem] flex-col items-center gap-8 text-center">
           <span className="flex items-center gap-3 text-[0.75rem] font-medium uppercase tracking-[0.16em] text-ink-3">

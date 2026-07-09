@@ -45,14 +45,15 @@ export function Hero() {
             style={{ animationDelay: "520ms" }}
           >
             <p className="text-[1.125rem] leading-relaxed text-ink-2">
-              Custom websites for local businesses — built to read as credible in the
-              first second, and to turn quiet visitors into calls, quotes and booked work.
+              Custom websites for dentists, contractors, law firms and restaurants —
+              built to read as credible in the first second, and to turn quiet visitors
+              into calls, quotes and booked work.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <CtaLink href="#book" variant="pill">
-                Book a 20-minute call
+                Get your free homepage concept
               </CtaLink>
-              <span className="text-[0.9375rem] text-ink-3">Free homepage concept — no obligation.</span>
+              <span className="text-[0.9375rem] text-ink-3">No obligation — keep it either way.</span>
             </div>
           </div>
         </div>

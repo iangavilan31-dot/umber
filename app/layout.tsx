@@ -22,7 +22,7 @@ const sans = Instrument_Sans({
 export const metadata: Metadata = {
   title: "Umber Studio — Websites that earn trust before you speak",
   description:
-    "An independent web design & development studio. We design and build custom websites for local businesses — handcrafted, fast, and entirely yours.",
+    "Custom websites for dentists, contractors, law firms and restaurants — designed and built by hand, fast, and entirely yours. Start with a free homepage concept, no obligation.",
 };
 
 export const viewport: Viewport = {

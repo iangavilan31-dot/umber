@@ -235,7 +235,7 @@ function Launch({ c, flip }: { c: Case; flip?: boolean }) {
     <article aria-label={`${c.name} — ${c.sector}, live project`}>
       {/* Folio line — the catalogue rule that makes the editions collectible */}
       <div className="rule-top flex items-baseline justify-between pt-4">
-        <span className="tnum label">Edition {c.edition}</span>
+        <span className="tnum label">Edition {c.edition} · Live project</span>
         <span className="label hidden sm:block">{c.sector}</span>
       </div>
 

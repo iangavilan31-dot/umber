@@ -7,7 +7,7 @@ import { Reveal } from "@/components/motion";
 const FAQS = [
   [
     "What does a website cost?",
-    "Honest ranges: a focused one-page site starts around $1,500. Most full sites for local businesses land between $3,000 and $8,000, depending on pages and features. An optional care plan starts at $99/month. Every quote is fixed in writing before we start — no surprises, no meters running.",
+    "Every project is quoted flat, in writing, before we start — no meters running, no surprises. Projects start at $500, and the homepage concept that starts every project is free. Tell us what you need on the call and you'll leave with a real number, not a range.",
   ],
   [
     "How long does it take?",
@@ -39,12 +39,12 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <Section id="faq" ariaLabel="Pricing and frequently asked questions">
+    <Section id="faq" ariaLabel="Frequently asked questions">
       <Container className="grid items-start gap-12 lg:grid-cols-[1fr_1.3fr]">
         <Reveal className="lg:sticky lg:top-28">
           <SectionHeading
-            eyebrow="Pricing & FAQ"
-            title="Straight answers, including the price"
+            eyebrow="Questions"
+            title="Straight answers to the real questions"
             tag="If a question isn't here, ask us on the call — you'll get the same straight answer."
           />
         </Reveal>

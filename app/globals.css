@@ -91,6 +91,8 @@ body {
   font-weight: 400;
   letter-spacing: -0.015em;
   font-feature-settings: "liga" 1, "dlig" 1;
+  /* Finishing layer: quotes hang into the margin where supported (progressive) */
+  hanging-punctuation: first last;
 }
 .font-display-italic {
   font-family: var(--font-display), Georgia, serif;

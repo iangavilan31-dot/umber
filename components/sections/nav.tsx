@@ -6,7 +6,7 @@ import { Container } from "@/components/ui";
 const LINKS = [
   { href: "#work", label: "Work" },
   { href: "#inspect", label: "Approach" },
-  { href: "#faq", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 /* The bar reads the page under it: over the paper it is ink on a quiet blur; over a
@@ -85,7 +85,7 @@ export function Nav() {
               href="#book"
               className={`inline-flex h-10 items-center rounded-full px-5 text-[0.875rem] font-medium transition-[transform,background-color,color] duration-300 active:scale-[0.98] ${ctaCls}`}
             >
-              Book a call
+              Get a free concept
             </a>
           </div>
 
@@ -126,7 +126,7 @@ export function Nav() {
               onClick={() => setOpen(false)}
               className="mt-1 inline-flex h-12 items-center justify-center rounded-full bg-ink px-5 font-medium text-canvas"
             >
-              Book a call
+              Get a free concept
             </a>
           </Container>
         </div>

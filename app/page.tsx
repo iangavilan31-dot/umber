@@ -9,6 +9,7 @@ import { Timeline } from "@/components/sections/timeline";
 import { Faq } from "@/components/sections/faq";
 import { Booking } from "@/components/sections/booking";
 import { Footer } from "@/components/sections/footer";
+import { StickyCta } from "@/components/sticky-cta";
 
 export default function Home() {
   return (
@@ -41,6 +42,7 @@ export default function Home() {
         <Booking />
       </main>
       <Footer />
+      <StickyCta />
     </>
   );
 }
