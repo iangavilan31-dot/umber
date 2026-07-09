@@ -16,9 +16,9 @@ export function Statement() {
 
           <Reveal>
             <p className="font-display text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.08]">
-              We don&apos;t design websites to be admired.
+              We don’t design websites to be admired.
               <br className="hidden sm:block" /> We design them to be{" "}
-              <span className="font-display-italic">chosen</span>.
+              <span className="font-display-italic">chosen</span><span className="text-accent">.</span>
             </p>
           </Reveal>
 

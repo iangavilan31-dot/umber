@@ -66,8 +66,12 @@ export function Booking() {
               ))}
             </ol>
 
+            <p className="border-t border-line pt-5 text-[0.9063rem] leading-relaxed text-ink-2">
+              You’ll work directly with <span className="font-medium text-ink">Ian Gavilan</span> —
+              the person who designs and builds every Umber site, start to finish.
+            </p>
             <p className="text-[0.875rem] text-ink-3">
-              No follow-up barrage. If we&apos;re not the right fit, we&apos;ll say so.
+              No follow-up barrage. If we’re not the right fit, we’ll say so.
             </p>
           </Reveal>
 
@@ -145,11 +149,11 @@ export function Booking() {
                   >
                     Get my free concept
                   </button>
-                  <p className="text-center text-[0.8125rem] text-ink-3">
-                    Three fields — a person replies within one business day. Or email{" "}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-ink-2 underline-offset-4 hover:text-ink hover:underline">
-                      {CONTACT_EMAIL}
-                    </a>
+                  <p className="text-center text-[0.8125rem] leading-relaxed text-ink-3">
+                    Three fields — a person replies within one business day.
+                    <br />
+                    Fixed quote in writing before any work. Projects start at{" "}
+                    <span className="tnum font-medium text-ink-2">$500</span>.
                   </p>
                 </form>
               )}

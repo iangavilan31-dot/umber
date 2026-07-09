@@ -143,7 +143,7 @@ function HvacDesktop() {
           </div>
         </div>
         <div className="flex items-center justify-between border-t border-[#152230]/10 pt-[0.8em] text-[0.56em] text-[#152230]/55">
-          <span>★★★★★ 480 local reviews</span>
+          <span>24/7 emergency line</span>
           <span>Financing available</span>
         </div>
       </div>
@@ -171,7 +171,7 @@ function HvacPhone() {
           Get a quote
         </span>
         <span className="border-t border-[#152230]/10 pt-[0.6em] text-[0.52em] text-[#152230]/55">
-          ★★★★★ 480 local reviews
+          24/7 emergency line
         </span>
       </div>
     </div>

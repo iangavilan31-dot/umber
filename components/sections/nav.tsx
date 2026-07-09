@@ -19,6 +19,13 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
     const darks = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"]'));
     const probe = 38; // vertical midpoint of the 76px bar
     const onScroll = () => {
@@ -43,9 +50,9 @@ export function Nav() {
   const bar = open
     ? "border-b border-line bg-canvas/95 backdrop-blur-md"
     : dark
-      ? "border-b border-[rgba(244,240,231,0.14)] bg-void/75 backdrop-blur-md"
+      ? "border-b border-[rgba(244,240,231,0.14)] bg-void/90 backdrop-blur-md"
       : scrolled
-        ? "border-b border-line bg-canvas/80 backdrop-blur-md"
+        ? "border-b border-line bg-canvas/92 backdrop-blur-md"
         : "border-b border-transparent bg-transparent";
   const linkCls = dark
     ? "text-[#d8d2c4] hover:text-[#f4f0e7]"
@@ -85,7 +92,7 @@ export function Nav() {
               href="#book"
               className={`inline-flex h-10 items-center rounded-full px-5 text-[0.875rem] font-medium transition-[transform,background-color,color] duration-300 active:scale-[0.98] ${ctaCls}`}
             >
-              Get a free concept
+              Get your free homepage concept
             </a>
           </div>
 
@@ -126,7 +133,7 @@ export function Nav() {
               onClick={() => setOpen(false)}
               className="mt-1 inline-flex h-12 items-center justify-center rounded-full bg-ink px-5 font-medium text-canvas"
             >
-              Get a free concept
+              Get your free homepage concept
             </a>
           </Container>
         </div>

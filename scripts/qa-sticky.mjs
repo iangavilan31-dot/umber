@@ -14,9 +14,9 @@ await page.screenshot({ path: "docs/qa/24-mobile-sticky-actII.png" });
 await page.locator("#book").scrollIntoViewIfNeeded();
 await page.waitForTimeout(900);
 const stickyAtBook = await page.evaluate(() => {
-  const el = document.querySelector('div[aria-hidden]  a[href="#book"]');
-  const wrap = el?.closest("div");
-  return wrap ? getComputedStyle(wrap).opacity : "?";
+  const wraps = [...document.querySelectorAll("div.fixed")];
+  const w = wraps.find((d) => d.textContent.includes("free homepage concept"));
+  return w ? getComputedStyle(w).opacity : "missing";
 });
 await page.screenshot({ path: "docs/qa/25-mobile-sticky-book.png" });
 // Act I check — hero, sticky must be hidden

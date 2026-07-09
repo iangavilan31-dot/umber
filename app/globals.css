@@ -99,14 +99,18 @@ body {
   font-style: italic;
 }
 
-/* Small-caps editorial label */
-.label {
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--ink-3);
+/* Small-caps editorial label. Layered so Tailwind color utilities (e.g. the dark
+   band's text-[#b9b1a0]) win the cascade — an unlayered rule silently forced every
+   label to ink-3 and failed AA on the void (caught by audit, S07). */
+@layer components {
+  .label {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--ink-3);
+  }
 }
 
 ::selection {

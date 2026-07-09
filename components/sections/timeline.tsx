@@ -269,7 +269,7 @@ export function Timeline() {
           eyebrow="The redesign, step by step"
           title={
             <>
-              You don&apos;t just get a new site.
+              You don’t just get a new site.
               <br />
               You watch it take shape.
             </>
@@ -309,7 +309,7 @@ export function Timeline() {
                       >
                         <span className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${active ? "bg-canvas" : done ? "bg-accent" : "bg-transparent"}`} />
                       </span>
-                      <div className={`flex flex-col gap-1 transition-opacity duration-300 ${active || reduced ? "opacity-100" : "opacity-45"}`}>
+                      <div className={`flex flex-col gap-1 transition-opacity duration-300 ${active || reduced ? "opacity-100" : "opacity-85"}`}>
                         <h3 className="flex items-baseline gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.01em]">
                           <span className="tnum text-[0.75rem] font-medium text-ink-3">{String(i + 1).padStart(2, "0")}</span>
                           {title}

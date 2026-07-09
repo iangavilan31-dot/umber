@@ -37,7 +37,7 @@ export function Footer() {
               </span>
               <p className="max-w-[38ch] text-[0.9375rem] leading-relaxed text-ink-2">
                 An independent web design &amp; development studio, led and built by{" "}
-                <span className="font-medium text-ink">Ian Gavilan</span>. You&apos;ll always
+                <span className="font-medium text-ink">Ian Gavilan</span>. You’ll always
                 talk to the person who designs and builds your site — and everything we make
                 is yours to keep.
               </p>
@@ -55,15 +55,15 @@ export function Footer() {
               <p className="max-w-[38ch] text-[0.875rem] leading-relaxed text-ink-2">
                 This page is set in Instrument Serif and Instrument Sans on warm paper,
                 and was designed and built by hand in this studio — no template, no page
-                builder. The site you&apos;re reading is the portfolio.
+                builder. The site you’re reading is the portfolio.
               </p>
             </div>
 
             <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-[0.9063rem] text-ink-2 md:flex-col md:gap-y-3">
-              <a href="#work" className="transition-colors hover:text-ink">Work</a>
-              <a href="#inspect" className="transition-colors hover:text-ink">Approach</a>
-              <a href="#faq" className="transition-colors hover:text-ink">FAQ</a>
-              <a href="#book" className="transition-colors hover:text-ink">Free concept</a>
+              <a href="#work" className="py-1 transition-colors hover:text-ink">Work</a>
+              <a href="#inspect" className="py-1 transition-colors hover:text-ink">Approach</a>
+              <a href="#faq" className="py-1 transition-colors hover:text-ink">FAQ</a>
+              <a href="#book" className="py-1 transition-colors hover:text-ink">Free concept</a>
             </nav>
           </div>
         </div>

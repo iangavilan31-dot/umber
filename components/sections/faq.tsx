@@ -10,6 +10,10 @@ const FAQS = [
     "Every project is quoted flat, in writing, before we start — no meters running, no surprises. Projects start at $500, and the homepage concept that starts every project is free. Tell us what you need on the call and you'll leave with a real number, not a range.",
   ],
   [
+    "Why is the concept free?",
+    "Because we're a new studio earning our first local clients, and a finished concept is a better argument than any pitch. You see real work for your business before spending anything — and we earn trust we can't yet borrow from a long client list. If you keep the concept and walk away, that's a fair outcome.",
+  ],
+  [
     "How long does it take?",
     "Your free homepage concept lands within a week of the call. Most full sites go live in three to six weeks — we'll give you a real date, not a vibe, before we begin.",
   ],
@@ -23,7 +27,7 @@ const FAQS = [
   ],
   [
     "We already have a website. Is that a problem?",
-    "It's the normal case — redesigns are most of our work. We keep what's working, fix what's costing you, and you compare the two before deciding anything.",
+    "Not at all — that's the work we're built for. We keep what's working, fix what's costing you, and you compare the two before deciding anything.",
   ],
   [
     "Do you use AI?",

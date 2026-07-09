@@ -133,3 +133,32 @@
   First shoot caught the phone at full frame height covering stage content — proportion is
   now a rule, not a taste call. Honest metrics only in "Measured" (gavika Lighthouse
   92·100·100 is a real measurement).
+- **D-023 (2026-07-08, S07) — Creative Direction phase → `docs/CREATIVE_DIRECTION.md` is
+  the master spec.** Ian ordered a from-zero creative-direction exercise (thinking only);
+  five directions competed and the built warm-editorial identity won on merit. The doc's §8
+  amendments are now APPLIED to `DESIGN_DNA.md`: accent-as-signal (≤5% viewport, roles
+  enumerated), symmetry law (Act III stabilizes), phone-first pacing budget, the Colophon
+  signature, outcome-register voice, typographic finishing as spec, refuse-list annex,
+  Plate vocabulary + plain folio subtitles.
+- **D-024 (2026-07-08, S07) — PRICING OVERRIDE (supersedes D-010's numbers).** Ian's /goal:
+  "don't attach pricing at all; if you have to, starting $500." Executed as: nav/footer/FAQ
+  de-priced ("Pricing" labels gone), the FAQ cost answer now carries the single line
+  "projects start at $500" (flat quote in writing, free concept) — the minimal honest
+  version. NOTE: this consciously trades against the research canon (visible ranges are
+  the #1 SMB trust lever) because the owner decided; if reply rate underperforms, the
+  first experiment should be restoring visible ranges.
+- **D-025 (2026-07-08, S07) — Identity block (delegated to Claude).** Studio-voice,
+  founder-named: footer states the studio is "led and built by Ian Gavilan" with the real
+  reachable inbox; no photo, no age, no personal-brand push. Satisfies the trust
+  research's "real reachable human" requirement without manufacturing a persona.
+- **D-026 (2026-07-08, S07) — Form backend = FormSubmit NATIVE POST (not AJAX).** Verified
+  2026-07-08: formsubmit.co sits behind a Cloudflare managed challenge — the AJAX
+  endpoint's CORS preflight gets 403'd (browser fetch impossible; curl challenged too).
+  Native form POST works (top-level navigation passes the challenge). Form posts to
+  formsubmit.co/iangavilan31@gmail.com with `_next` → `/?sent=1#book` success state
+  (runtime-set origin, works local + prod), `_honey` honeypot, `_captcha=false`.
+  **Activation email TRIGGERED tonight via a headed real submit — Ian must click the
+  'Activate Form' link in his Gmail; until then submitters see FormSubmit's activation
+  page.** Contact email is the real Gmail everywhere (placeholder hello@umberstudio.com
+  removed); swap to a domain inbox when D-009's domain exists. Also added: sticky mobile
+  CTA from Act II (hides when an ask is on screen; `scripts/qa-sticky.mjs` regression).

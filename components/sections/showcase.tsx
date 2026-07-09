@@ -12,125 +12,21 @@ import { Stage } from "@/components/specimen";
   numbered index — the editions to come.
 */
 
-/* ---------------- Gavika — desktop + phone ---------------- */
+/* ---------------- Live-site captures (real screenshots, public/shots/) ----------------
+   The evidence must look as good as the claim: the stages show the actual live pages,
+   captured at true device sizes (1440×900 / 390×824 @2x) — never abstract boxes. */
 
-function GavikaDesktop() {
+function Shot({ src }: { src: string }) {
   return (
-    <div
-      className="flex flex-1 flex-col text-[#0d2634]"
-      style={{ background: "linear-gradient(155deg,#cbe8f3 0%,#8fcce1 55%,#66aecd 100%)" }}
-    >
-      <div className="flex items-center justify-between px-[1.4em] py-[1em] text-[0.6em] font-medium uppercase tracking-[0.18em] text-[#0d2634]/70">
-        <span className="font-semibold tracking-[0.05em]">Gavika</span>
-        <span className="flex gap-[1.4em]">
-          <span>Work</span>
-          <span>Studio</span>
-          <span>Contact</span>
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col justify-center gap-[0.5em] px-[1.4em]">
-        <span className="text-[0.56em] font-medium uppercase tracking-[0.26em] text-[#0d2634]/55">
-          Creative studio
-        </span>
-        <span className="text-[3em] font-semibold uppercase leading-[0.86] tracking-[-0.03em]">Gavika</span>
-        <span className="max-w-[34ch] text-[0.62em] leading-relaxed text-[#0d2634]/65">
-          One continuous scroll film — the brand told in motion, not paragraphs.
-        </span>
-      </div>
-      <div className="flex items-end gap-[0.5em] px-[1.4em] pb-[1.1em]">
-        {["from-[#0d2634]/25", "from-[#0d2634]/15", "from-[#0d2634]/30", "from-[#0d2634]/10"].map((g, i) => (
-          <span key={i} className={`h-[2.6em] flex-1 rounded-[0.3em] bg-gradient-to-t ${g} to-transparent`} />
-        ))}
-      </div>
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element -- static capture, fixed frame
+    <img src={src} alt="" loading="lazy" className="h-full w-full flex-1 object-cover object-top" />
   );
 }
 
-function GavikaPhone() {
-  return (
-    <div
-      className="flex h-full flex-col text-[#0d2634]"
-      style={{ background: "linear-gradient(170deg,#cbe8f3 0%,#8fcce1 62%,#66aecd 100%)" }}
-    >
-      <div className="flex items-center justify-between px-[1em] pt-[1em] text-[0.6em] font-semibold uppercase tracking-[0.14em] text-[#0d2634]/75">
-        <span>Gavika</span>
-        <span className="flex flex-col gap-[0.3em]">
-          <span className="h-px w-[1.7em] bg-[#0d2634]/60" />
-          <span className="h-px w-[1.7em] bg-[#0d2634]/60" />
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col justify-center gap-[0.45em] px-[1em]">
-        <span className="text-[0.52em] font-medium uppercase tracking-[0.24em] text-[#0d2634]/55">
-          Creative studio
-        </span>
-        <span className="text-[1.9em] font-semibold uppercase leading-[0.88] tracking-[-0.03em]">Gavika</span>
-      </div>
-      <div className="flex items-end gap-[0.4em] px-[1em] pb-[1em]">
-        {["from-[#0d2634]/25", "from-[#0d2634]/15", "from-[#0d2634]/30"].map((g, i) => (
-          <span key={i} className={`h-[2.4em] flex-1 rounded-[0.25em] bg-gradient-to-t ${g} to-transparent`} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ---------------- Leah Gavilan — desktop + phone ---------------- */
-
-function LeahDesktop() {
-  return (
-    <div className="flex flex-1 flex-col bg-[#efe9dc] text-[#1b1b1b]">
-      <div className="flex items-center justify-between px-[1.4em] py-[1em] text-[0.58em] uppercase tracking-[0.22em] text-[#1b1b1b]/55">
-        <span className="font-medium tracking-[0.14em] text-[#1b1b1b]">Leah Gavilan</span>
-        <span className="flex gap-[1.2em]">
-          <span>Works</span>
-          <span>Info</span>
-        </span>
-      </div>
-      <div className="grid flex-1 grid-cols-[1.1fr_1fr] gap-[1em] px-[1.4em] pb-[1.1em]">
-        <div className="flex flex-col justify-center gap-[0.6em]">
-          <span className="font-serif text-[2.2em] leading-[0.95] tracking-[-0.01em]">
-            Leah
-            <br />
-            Gavilan
-          </span>
-          <span className="h-px w-[3.5em] bg-[#1b1b1b]/30" />
-          <span className="text-[0.6em] leading-relaxed text-[#1b1b1b]/60">
-            Paintings, prints &amp; works on paper
-          </span>
-        </div>
-        <div className="grid grid-cols-2 grid-rows-2 gap-[0.55em]">
-          <span className="rounded-[0.25em] bg-[#c9bfa7]" />
-          <span className="rounded-[0.25em] bg-[#9a8f77]" />
-          <span className="rounded-[0.25em] bg-[#847a64]" />
-          <span className="rounded-[0.25em] bg-[#b3a88f]" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function LeahPhone() {
-  return (
-    <div className="flex h-full flex-col bg-[#efe9dc] text-[#1b1b1b]">
-      <div className="flex items-center justify-between px-[1em] pt-[1em] text-[0.55em] uppercase tracking-[0.18em] text-[#1b1b1b]/60">
-        <span className="font-medium text-[#1b1b1b]">L.G.</span>
-        <span>Works</span>
-      </div>
-      <div className="flex flex-1 flex-col justify-center gap-[0.5em] px-[1em]">
-        <span className="font-serif text-[1.55em] leading-[0.98]">
-          Leah
-          <br />
-          Gavilan
-        </span>
-        <span className="h-px w-[2.6em] bg-[#1b1b1b]/30" />
-      </div>
-      <div className="grid grid-cols-2 gap-[0.45em] px-[1em] pb-[1em]">
-        <span className="aspect-square rounded-[0.25em] bg-[#c9bfa7]" />
-        <span className="aspect-square rounded-[0.25em] bg-[#9a8f77]" />
-      </div>
-    </div>
-  );
-}
+const GavikaDesktop = () => <Shot src="/shots/gavika-desktop.jpg" />;
+const GavikaPhone = () => <Shot src="/shots/gavika-phone.jpg" />;
+const LeahDesktop = () => <Shot src="/shots/leah-desktop.jpg" />;
+const LeahPhone = () => <Shot src="/shots/leah-phone.jpg" />;
 
 /* ---------------- The collectible placard ---------------- */
 
@@ -212,7 +108,7 @@ const CASES: Case[] = [
     },
     palette: { colors: ["#cbe8f3", "#66aecd", "#0d2634"], note: "Sky · water · ink" },
     scope: "Brand, design, build",
-    measured: "Lighthouse 92 · 100 · 100",
+    measured: "Lighthouse (Google audit, Jul 2026): 92 speed · 100 accessibility · 100 best practices",
   },
   {
     edition: "02",

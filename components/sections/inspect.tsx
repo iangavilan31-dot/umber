@@ -43,27 +43,55 @@ function Specimen() {
           </span>
         </div>
       </div>
-      <div className="flex flex-1 flex-col justify-center gap-[0.7em] bg-[radial-gradient(70%_80%_at_18%_0%,#eef3ec_0%,#ffffff_62%)] px-[1.5em]">
-        <span className="w-fit rounded-full bg-[#3a5a41]/10 px-[0.8em] py-[0.3em] text-[0.56em] font-medium text-[#3a5a41]">
-          Same-week appointments
-        </span>
-        <span className="max-w-[15ch] text-[2em] font-semibold leading-[1.05] tracking-[-0.02em]">
-          Gentle dentistry, easy scheduling.
-        </span>
-        <span className="max-w-[32ch] text-[0.66em] leading-relaxed text-[#6a655c]">
-          Most insurance accepted — we check your coverage before you ever sit down.
-        </span>
-        <div className="mt-[0.3em] flex items-center gap-[0.7em]">
-          <span className="rounded-full bg-[#3a5a41] px-[1.2em] py-[0.52em] text-[0.62em] font-semibold text-white">
-            Book online
+      <div className="grid flex-1 grid-cols-[1.25fr_0.75fr] items-center gap-[1.2em] bg-[radial-gradient(70%_80%_at_18%_0%,#eef3ec_0%,#ffffff_62%)] px-[1.5em]">
+        <div className="flex flex-col gap-[0.7em]">
+          <span className="w-fit rounded-full bg-[#3a5a41]/10 px-[0.8em] py-[0.3em] text-[0.56em] font-medium text-[#3a5a41]">
+            Same-week appointments
           </span>
-          <span className="text-[0.62em] font-medium text-[#3a5a41]">or call (555) 014-2200</span>
+          <span className="max-w-[15ch] text-[2em] font-semibold leading-[1.05] tracking-[-0.02em]">
+            Gentle dentistry, easy scheduling.
+          </span>
+          <span className="max-w-[32ch] text-[0.66em] leading-relaxed text-[#6a655c]">
+            Most insurance accepted — we check your coverage before you ever sit down.
+          </span>
+          <div className="mt-[0.3em] flex items-center gap-[0.7em]">
+            <span className="rounded-full bg-[#3a5a41] px-[1.2em] py-[0.52em] text-[0.62em] font-semibold text-white">
+              Book online
+            </span>
+            <span className="text-[0.62em] font-medium text-[#3a5a41]">or call (555) 014-2200</span>
+          </div>
+        </div>
+        {/* Hero visual — a finished imagery block, so no region reads as placeholder */}
+        <div aria-hidden className="relative h-[82%] overflow-hidden rounded-[0.6em]">
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(160deg,#dcebe0 0%,#b9d4c1 38%,#7fa88c 74%,#54785f 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(60% 48% at 68% 26%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 70%)",
+            }}
+          />
+          <div className="absolute inset-x-[8%] bottom-[8%] flex flex-col gap-[0.3em] rounded-[0.45em] bg-white/92 p-[0.7em] shadow-[0_0.4em_1.2em_rgba(23,20,15,0.18)]">
+            <span className="text-[0.5em] font-medium uppercase tracking-[0.14em] text-[#3a5a41]">
+              Next available
+            </span>
+            <span className="text-[0.72em] font-semibold text-[#1c1a17]">Tuesday, 9:40 am</span>
+            <span className="h-[0.22em] w-[55%] rounded-full bg-[#3a5a41]/25" />
+          </div>
         </div>
       </div>
+      {/* Reassurance strip — practical fears answered before the ask. No invented
+          review counts: this is a labeled concept, so it carries zero fake data. */}
       <div className="flex items-center justify-between border-t border-[#eee] px-[1.5em] py-[0.8em]">
-        <span className="text-[0.58em]">
-          <span className="text-[#3a5a41]">★★★★★</span>{" "}
-          <span className="text-[#8a847a]">312 patient reviews</span>
+        <span className="text-[0.58em] text-[#6a655c]">
+          <span className="font-medium text-[#3a5a41]">Insurance checked</span>
+          <span className="text-[#8a847a]"> before you ever sit down</span>
         </span>
         <span className="text-[0.55em] text-[#8a847a]">Downtown · Free parking</span>
       </div>
@@ -73,25 +101,27 @@ function Specimen() {
 
 /* Anchor points on the specimen (% of the frame), shared by the lenses. */
 const EYE_PATH = [
-  { n: 1, x: 30, y: 46, note: "Headline" },
-  { n: 2, x: 22, y: 66, note: "Primary action" },
-  { n: 3, x: 26, y: 88, note: "Proof" },
+  { n: 1, x: 30, y: 44, note: "Headline" },
+  { n: 2, x: 20, y: 67, note: "Primary action" },
+  { n: 3, x: 24, y: 92, note: "Reassurance" },
   { n: 4, x: 86, y: 13, note: "Book" },
 ];
 
+/* Tooltip anchors. `vAlign: "top"` grows the tooltip upward (for anchors near the
+   bottom edge) so nothing ever clips out of the frame. Widths are container-capped. */
 const CONV_LABELS = [
-  { x: 50, y: 27, side: "right" as const, title: "One message", why: "A single promise — no clutter" },
-  { x: 40, y: 71, side: "right" as const, title: "Primary action", why: "Isolated at the first decision point" },
-  { x: 40, y: 90, side: "right" as const, title: "Trust anchor", why: "Proof placed before the ask" },
-  { x: 84, y: 23, side: "left" as const, title: "Standing CTA", why: "The same next step, always reachable" },
+  { x: 50, y: 27, side: "right" as const, vAlign: "middle" as const, title: "One message", why: "A single promise — no clutter" },
+  { x: 40, y: 71, side: "right" as const, vAlign: "middle" as const, title: "Primary action", why: "Isolated at the first decision point" },
+  { x: 40, y: 88, side: "right" as const, vAlign: "top" as const, title: "Reassurance", why: "The visitor's fears answered before the ask" },
+  { x: 84, y: 23, side: "left" as const, vAlign: "middle" as const, title: "Standing CTA", why: "The same next step, always reachable" },
 ];
 
 const METRICS = [
-  { k: "Largest paint", old: "4.1s", now: "0.9s", nowPct: 92 },
-  { k: "Layout shift", old: "0.34", now: "0.01", nowPct: 97 },
-  { k: "Interaction", old: "310ms", now: "40ms", nowPct: 90 },
-  { k: "Contrast (AA)", old: "Fails", now: "Passes", nowPct: 100 },
-  { k: "Tap targets", old: "Tiny", now: "48px+", nowPct: 96 },
+  { k: "Largest paint", old: "4.1s", now: "0.9s" },
+  { k: "Layout shift", old: "0.34", now: "0.01" },
+  { k: "Interaction", old: "310ms", now: "40ms" },
+  { k: "Contrast (AA)", old: "Fails", now: "Passes" },
+  { k: "Tap targets", old: "Tiny", now: "48px+" },
 ];
 
 export function Inspect() {
@@ -127,7 +157,7 @@ export function Inspect() {
               <span className="font-display-italic text-[#cdbfa6]">Take it apart.</span>
             </h2>
             <p className="max-w-[46ch] text-[1.0625rem] leading-relaxed text-[#c9c1b2] lg:pb-3">
-              Most studios ask you to trust the result. We&apos;ll show you the thinking — switch
+              Most studios ask you to trust the result. We’ll show you the thinking — switch
               lenses and watch how the same page is engineered to be seen, understood, and acted on.
             </p>
           </div>
@@ -155,7 +185,7 @@ export function Inspect() {
                     <span className={`text-[1.0625rem] font-medium ${on ? "text-[#f4f0e7]" : "text-[#d8d0c1]"}`}>
                       {l.label}
                     </span>
-                    <span className="tnum label text-[#7d7767]">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="tnum label text-[#a39b8a]">{String(i + 1).padStart(2, "0")}</span>
                   </span>
                   <AnimatePresence initial={false}>
                     {on ? (
@@ -174,7 +204,7 @@ export function Inspect() {
                 </button>
               );
             })}
-            <p className="mt-2 px-5 text-[0.8125rem] leading-relaxed text-[#7d7767]">
+            <p className="mt-2 px-5 text-[0.8125rem] leading-relaxed text-[#b9b1a0]">
               A concept build. Metrics are illustrative targets, not a live audit.
             </p>
           </div>
@@ -246,11 +276,11 @@ export function Inspect() {
                     {CONV_LABELS.map((c, i) => (
                       <m.span
                         key={c.title}
-                        className="absolute flex max-w-[13rem] flex-col gap-0.5 rounded-lg border border-[var(--line-void)] bg-[#141009]/92 px-2.5 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-sm"
+                        className="absolute flex max-w-[min(13rem,46cqw)] flex-col gap-0.5 rounded-lg border border-[var(--line-void)] bg-[#141009]/92 px-2.5 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-sm"
                         style={{
                           left: `${c.x}%`,
                           top: `${c.y}%`,
-                          transform: `translate(${c.side === "left" ? "-100%" : "0"}, -50%)`,
+                          transform: `translate(${c.side === "left" ? "-100%" : "0"}, ${c.vAlign === "top" ? "-100%" : "-50%"})`,
                         }}
                         initial={reduced ? false : { opacity: 0, y: 6 }}
                         animate={{ opacity: play ? 1 : 0, y: play ? 0 : 6 }}
@@ -266,32 +296,32 @@ export function Inspect() {
                   </div>
                 ) : null}
 
-                {/* PERFORMANCE */}
+                {/* PERFORMANCE — paired old → new values. No decorative bars: a bar
+                    that isn't scaled to real data reads as fake the moment anyone
+                    looks twice, so the red/green numbers carry it alone. */}
                 {lens === "performance" ? (
                   <div className="absolute inset-0 flex items-center justify-center p-5">
-                    <div className="w-full max-w-[26rem]">
-                      <div className="mb-3 flex items-center justify-between text-[0.6875rem]">
-                        <span className="label text-[#7d7767]">Metric</span>
-                        <span className="flex gap-6">
-                          <span className="label text-[var(--bad)]">Old</span>
-                          <span className="label text-[var(--good)]">Rebuilt</span>
-                        </span>
+                    <div className="w-full max-w-[24rem]">
+                      <div className="mb-3 grid grid-cols-[1fr_4.2rem_1.5rem_4.2rem] items-baseline gap-2 text-[0.6875rem]">
+                        <span className="label text-[#a39b8a]">Metric</span>
+                        <span className="label text-right text-[var(--bad)]">Old site</span>
+                        <span aria-hidden />
+                        <span className="label text-right text-[var(--good)]">Rebuilt</span>
                       </div>
-                      <div className="flex flex-col gap-2.5">
+                      <div className="flex flex-col">
                         {METRICS.map((mt, i) => (
-                          <div key={mt.k} className="flex items-center gap-3">
-                            <span className="w-[7.5rem] shrink-0 text-[0.8125rem] text-[#d8d0c1]">{mt.k}</span>
-                            <span className="w-[3rem] shrink-0 text-right text-[0.75rem] tabular-nums text-[var(--bad)]">{mt.old}</span>
-                            <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-[#f4f0e7]/10">
-                              <m.span
-                                className="absolute inset-y-0 left-0 rounded-full bg-[var(--good)]"
-                                initial={reduced ? false : { width: "4%" }}
-                                animate={{ width: play ? `${mt.nowPct}%` : "4%" }}
-                                transition={{ duration: 0.6, ease: EASE_OUT, delay: play && !reduced ? 0.1 + i * 0.09 : 0 }}
-                              />
-                            </span>
-                            <span className="w-[3.2rem] shrink-0 text-[0.75rem] tabular-nums text-[var(--good)]">{mt.now}</span>
-                          </div>
+                          <m.div
+                            key={mt.k}
+                            className="grid grid-cols-[1fr_4.2rem_1.5rem_4.2rem] items-baseline gap-2 border-t border-[#f4f0e7]/10 py-2.5"
+                            initial={reduced ? false : { opacity: 0 }}
+                            animate={{ opacity: play ? 1 : 0 }}
+                            transition={{ duration: 0.35, ease: EASE_OUT, delay: play && !reduced ? 0.1 + i * 0.09 : 0 }}
+                          >
+                            <span className="text-[0.8125rem] text-[#d8d0c1]">{mt.k}</span>
+                            <span className="text-right text-[0.8125rem] tabular-nums text-[var(--bad)]">{mt.old}</span>
+                            <span aria-hidden className="text-center text-[0.75rem] text-[#a39b8a]">→</span>
+                            <span className="text-right text-[0.8125rem] font-medium tabular-nums text-[var(--good)]">{mt.now}</span>
+                          </m.div>
                         ))}
                       </div>
                     </div>

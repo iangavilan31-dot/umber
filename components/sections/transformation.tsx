@@ -16,9 +16,10 @@ const ASPECT: Record<Device, string> = {
   tablet: "aspect-[4/5]",
   phone: "aspect-[9/16]",
 };
-/* Default reveal per device: before-slice wide enough to read as dated,
-   after-hero headline fully clear of the divider. */
-const DEFAULT_POS: Record<Device, number> = { desktop: 21, tablet: 14, phone: 12 };
+/* Rest position = a deliberate 50/50 split. Both mocks are composed so the seam
+   lands in whitespace at 50% (banner segments, right-weighted after-hero, 4-cell
+   strip) — the first impression is a comparison, never a mid-word clip. */
+const DEFAULT_POS: Record<Device, number> = { desktop: 50, tablet: 50, phone: 50 };
 
 /* Mock roots scale with the frame via container-query units; all inner sizes are em. */
 const MOCK_FONT = { fontSize: "clamp(7px, 1.9cqw, 17px)" };
@@ -26,8 +27,9 @@ const MOCK_FONT = { fontSize: "clamp(7px, 1.9cqw, 17px)" };
 function BeforeDental() {
   return (
     <div aria-hidden style={MOCK_FONT} className="flex h-full w-full flex-col overflow-hidden bg-[#efe9dc] font-serif text-[#3b3b3b]">
-      <div className="bg-[#ffe9a8] px-[1em] py-[0.35em] text-center text-[0.62em] font-bold text-[#8a2f2f]">
-        *** NOTICE: We have MOVED! New address: 4420 Cedar Ave Suite 12B — please update your bookmarks!! ***
+      <div className="flex items-center justify-between gap-[1em] bg-[#ffe9a8] px-[1em] py-[0.35em] text-[0.62em] font-bold text-[#8a2f2f]">
+        <span className="whitespace-nowrap">*** NOTICE: We have MOVED! ***</span>
+        <span className="hidden whitespace-nowrap sm:inline">New address: 4420 Cedar Ave Suite 12B — update your bookmarks!!</span>
       </div>
       <div className="flex items-center justify-between border-b-[0.3em] border-[#7a9a7a] bg-[#f7f3e8] px-[1.2em] py-[0.7em]">
         <span className="text-[0.95em] font-bold tracking-wide text-[#4a6a4a]">CEDAR DENTAL CLINIC</span>
@@ -93,26 +95,40 @@ function AfterDental() {
           </span>
         </div>
       </div>
-      <div className="flex flex-1 flex-col items-center justify-center gap-[0.8em] bg-[radial-gradient(60%_80%_at_50%_0%,#eef5f0_0%,#ffffff_70%)] px-[1.4em] text-center">
-        <span className="rounded-full bg-[#e4efe8] px-[0.9em] py-[0.35em] text-[0.62em] font-medium text-[#2e7d5b]">
-          Same-week appointments
-        </span>
-        <span className="max-w-[16ch] text-[2em] font-semibold leading-[1.08] tracking-[-0.02em]">
-          Gentle dentistry, easy scheduling.
-        </span>
-        <span className="max-w-[38ch] text-[0.78em] leading-relaxed text-[#5c6b61]">
-          Most insurance accepted — we check your coverage for you before you ever sit down.
-        </span>
-        <div className="mt-[0.3em] flex items-center gap-[0.8em]">
-          <span className="rounded-full bg-[#2e7d5b] px-[1.2em] py-[0.55em] text-[0.75em] font-semibold text-white">
-            Book online
+      {/* Right-weighted hero: at the 50% rest position the divider sits in the gutter,
+          so the whole text block reads clean; the visual lives under the before-slice. */}
+      <div className="grid flex-1 grid-cols-2 items-center gap-[1.4em] bg-[radial-gradient(60%_80%_at_50%_0%,#eef5f0_0%,#ffffff_70%)] px-[1.4em]">
+        <div aria-hidden className="relative h-[76%] overflow-hidden rounded-[0.6em]">
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(160deg,#e2efe7 0%,#bcd8c6 45%,#7fa88c00 45%,#8db99b 100%)" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: "radial-gradient(60% 50% at 65% 25%, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%)" }}
+          />
+        </div>
+        <div className="flex flex-col items-start gap-[0.7em] pr-[0.4em] text-left">
+          <span className="rounded-full bg-[#e4efe8] px-[0.9em] py-[0.35em] text-[0.62em] font-medium text-[#2e7d5b]">
+            Same-week appointments
           </span>
-          <span className="text-[0.75em] font-medium text-[#2e7d5b]">or call (555) 014-2200</span>
+          <span className="max-w-[14ch] text-[1.7em] font-semibold leading-[1.08] tracking-[-0.02em]">
+            Gentle dentistry, easy scheduling.
+          </span>
+          <span className="max-w-[30ch] text-[0.72em] leading-relaxed text-[#5c6b61]">
+            Most insurance accepted — coverage checked before you sit down.
+          </span>
+          <div className="mt-[0.2em] flex items-center gap-[0.8em]">
+            <span className="rounded-full bg-[#2e7d5b] px-[1.2em] py-[0.55em] text-[0.72em] font-semibold text-white">
+              Book online
+            </span>
+            <span className="text-[0.72em] font-medium text-[#2e7d5b]">(555) 014-2200</span>
+          </div>
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-px border-t border-[#e6ebe7] bg-[#e6ebe7]">
-        {["Cleanings & exams", "Implants & crowns", "Kids welcome"].map((s) => (
-          <div key={s} className="bg-[#f6f8f6] px-[1em] py-[0.8em] text-center text-[0.7em] font-medium text-[#33423a]">
+      <div className="grid grid-cols-4 gap-px border-t border-[#e6ebe7] bg-[#e6ebe7]">
+        {["Cleanings", "Implants", "Whitening", "Kids welcome"].map((s) => (
+          <div key={s} className="bg-[#f6f8f6] px-[0.6em] py-[0.8em] text-center text-[0.66em] font-medium text-[#33423a]">
             {s}
           </div>
         ))}
@@ -147,10 +163,10 @@ export function Transformation() {
     dragging.current = false;
   };
   const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") setPos((p) => Math.max(3, p - 4));
-    if (e.key === "ArrowRight") setPos((p) => Math.min(97, p + 4));
-    if (e.key === "Home") setPos(3);
-    if (e.key === "End") setPos(97);
+    if (e.key === "ArrowLeft") setPos((p) => Math.max(0, p - 4));
+    if (e.key === "ArrowRight") setPos((p) => Math.min(100, p + 4));
+    if (e.key === "Home") setPos(0);
+    if (e.key === "End") setPos(100);
   };
 
   return (

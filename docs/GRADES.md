@@ -287,3 +287,30 @@ Verdict: PASS. Shot: docs/qa/02-inspect-attention.png.
 QA: tsc clean · shoot.mjs CLEAN twice (desktop 1440 / mobile 390 / reduced-motion;
 real clicks: lenses ×3, slider drag, FAQ, booking fill, mobile menu) · every new
 chapter eyeballed from actual captures, one real defect found and fixed that way.
+
+
+---
+
+## S07 — Blind adversarial gate (Phase 6), Round 1 — 2026-07-08
+
+Three FRESH agents, zero session context, judging captures/live DOM only. Bar: >=90 each.
+
+| Critic | Score | Top finding |
+|---|---|---|
+| Award juror (craft) | 79 | Proof layer placeholder-grade: abstract boxes inside stages; Inspect tooltips clip; identical decorative perf bars; 3 CTA strings; straight apostrophes |
+| SMB skeptic + CRO (trust) | 71 | Gmail at conversion point; zero real-client proof; no visible price anchor; anonymous operator; fake review counts + EST. 2026 + vercel.app leaks |
+| Rigor auditor (a11y/honesty, measured) | 78 | Timeline inactive 2.03:1; unlayered .label kills dark-band contrast (3.25:1); "redesigns are most of our work" overclaim; no Escape on menu; disclaimer 4.12:1 |
+
+**Fix round applied (all fixable-tonight items):** real live-site screenshots into Showcase stages
+(public/shots/, captured 1440/390 @2x) - clip-safe Inspect tooltips (vAlign top + cqw cap) - honest
+paired old->new perf values (bars cut) - fake review counts removed (312/480) - EST. 2026 cut -
+timeline inactive opacity 0.45->0.85 - .label wrapped in @layer components (cascade bug) - dark-band
+label tones lifted to >=4.5:1 - Escape closes mobile menu - slider keyboard range 0..100 - slider
+rests at designed 50/50 (mocks recomposed so the seam lands in whitespace) - apostrophe entities ->
+typographic - one CTA string (+ deliberate first-person submit) - statement accent-dot - "redesigns
+are most of our work" -> intent phrasing - Measured row dated + plain-language - price anchor at the
+form ($500 per Ian's override) - identity line at the ask - "Why is the concept free?" FAQ - sticky
+CTA scrim + nav opacity bump - footer tap targets.
+
+**Ian-gated (cannot fix tonight, capped Round 1):** real domain + domain email (top SMB killer),
+first real local-business client, real domains on the two live projects.

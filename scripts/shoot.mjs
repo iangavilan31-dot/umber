@@ -66,7 +66,7 @@ const run = async () => {
   await shot(page, "04-inspect-performance");
 
   // Statement (Act II pivot)
-  await page.getByText("We don't design websites", { exact: false }).first().scrollIntoViewIfNeeded();
+  await page.getByText("design websites to be admired", { exact: false }).first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);
   await shot(page, "05-statement");
 
