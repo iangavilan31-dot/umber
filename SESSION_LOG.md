@@ -116,3 +116,27 @@
   inbox + form backend), pricing confirm (D-010), Leah-as-studio-work OK, then the formal
   3-blind-critic gate (fresh agents) before deploy. Transformation cinematic-dissolve idea from
   S04 remains queued (slider is solid; not re-touched this pass).
+
+## 2026-07-08 — Session 06 (Fable 5) — First-principles rebuild (three-act arc + showcase)
+- Ian issued the "DESIGN A WORLD-CLASS CREATIVE STUDIO WEBSITE" master directive (forget the
+  implementation, portfolio is the hero, chapters not sections). Executed as a structural
+  rebuild on top of DESIGN_DNA.md; brand direction kept per the directive itself.
+- **Architecture (D-021):** five concepts weighed → three-act film. Act I craft: Hero →
+  NEW **Showcase** → Inspect ("This is how we build."). Act II business: Statement rewritten
+  as the pivot ("designed to be *chosen*", last fake weight killed) → Transformation
+  (asymmetric lead: "The same business. A *different* first impression." + toggle right) →
+  Concepts (id `#industries`). Act III decision: Timeline → FAQ → Booking. Nav/footer/hero
+  anchors re-pointed (`#work` = showcase).
+- **Showcase (`showcase.tsx`, D-022):** Gavika + Leah Gavilan as premium launches — folio
+  rule, desktop+phone Stage, identity placard (Typeface/Palette/Scope/Measured), live links;
+  Off the Page + Blossom & Blade as a quiet numbered index. Shared `Stage`/`PhoneFrame`
+  primitives added to specimen.tsx and reused by the concepts rail (every concept now shows
+  its phone version — the mobile answer made visible).
+- **QA:** tsc clean; shoot.mjs updated to the new arc and run CLEAN twice (desktop/mobile/
+  reduced-motion, real clicks: lenses, slider drag, FAQ, booking, mobile menu). Eyeballing
+  the captures caught the one real defect (phone frame at full desktop-frame height covering
+  stage content — incl. the law panel's "Free consult" pill) → Stage rebalanced 17%/10%/6%.
+  Per-chapter panels + final gate checklist in docs/GRADES.md S06.
+- **Still open (unchanged blockers):** D-009 conversion wiring (domain + inbox + form
+  backend), pricing confirm (D-010), Leah-as-studio-work OK, formal 3-blind-critic gate
+  before deploy. Transformation cinematic-dissolve idea still queued (slider solid).

@@ -34,8 +34,8 @@ export function Footer() {
             </div>
 
             <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-[0.9063rem] text-ink-2">
-              <a href="#inspect" className="transition-colors hover:text-ink">Approach</a>
               <a href="#work" className="transition-colors hover:text-ink">Work</a>
+              <a href="#inspect" className="transition-colors hover:text-ink">Approach</a>
               <a href="#faq" className="transition-colors hover:text-ink">Pricing &amp; FAQ</a>
               <a href="#book" className="transition-colors hover:text-ink">Book a call</a>
             </nav>

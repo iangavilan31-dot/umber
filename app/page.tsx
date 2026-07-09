@@ -1,11 +1,11 @@
 import { Nav } from "@/components/sections/nav";
 import { Hero } from "@/components/sections/hero";
+import { Showcase } from "@/components/sections/showcase";
 import { Inspect } from "@/components/sections/inspect";
 import { Statement } from "@/components/sections/statement";
 import { Transformation } from "@/components/sections/transformation";
-import { Timeline } from "@/components/sections/timeline";
 import { Projects } from "@/components/sections/projects";
-import { Work } from "@/components/sections/work";
+import { Timeline } from "@/components/sections/timeline";
 import { Faq } from "@/components/sections/faq";
 import { Booking } from "@/components/sections/booking";
 import { Footer } from "@/components/sections/footer";
@@ -21,20 +21,22 @@ export default function Home() {
       </a>
       <Nav />
       <main id="main">
-        {/* Cover — air */}
+        {/* ACT I — THE CRAFT: can they design? */}
         <Hero />
-        {/* Immersive: take the work apart (the signature) */}
+        {/* The portfolio is the hero: live projects as premium launches */}
+        <Showcase />
+        {/* Immersive dark scene: how we build, taken apart */}
         <Inspect />
-        {/* Quiet thesis */}
+
+        {/* ACT II — YOUR BUSINESS: can they improve mine? */}
         <Statement />
-        {/* Interactive before/after */}
+        {/* Interactive before/after on a dated local-business site */}
         <Transformation />
-        {/* The redesign, watched */}
-        <Timeline />
-        {/* Concepts, then real shipped work */}
+        {/* Your industry, done properly — the concept rail */}
         <Projects />
-        <Work />
-        {/* Straight answers, then convert */}
+
+        {/* ACT III — THE DECISION: what happens next? */}
+        <Timeline />
         <Faq />
         <Booking />
       </main>

@@ -51,3 +51,54 @@ export function Specimen({
     </div>
   );
 }
+
+/** Minimal phone presentation — dark bezel, percentage radii so it holds at any width.
+    The one floating element of a stage (it carries the single soft shadow). */
+export function PhoneFrame({ children }: { children: ReactNode }) {
+  return (
+    <div
+      aria-hidden
+      className="bg-[#17140f] p-[3.2%] shadow-[var(--shadow-soft)]"
+      style={{ borderRadius: "14% / 6.6%" }}
+    >
+      <div className="overflow-hidden [container-type:inline-size]" style={{ borderRadius: "11% / 5.2%" }}>
+        <div className="aspect-[9/19]" style={{ fontSize: "clamp(5px, 6.5cqw, 13px)" }}>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Desktop browser + phone in one composed stage — the "complete experience" frame
+    used by the showcase and the concept rail. Phone overlaps the browser's lower
+    right corner; the browser keeps a hairline, the phone keeps the shadow. */
+export function Stage({
+  url,
+  dark,
+  desktop,
+  phone,
+  font = PANEL_FONT,
+}: {
+  url: string;
+  dark?: boolean;
+  desktop: ReactNode;
+  phone: ReactNode;
+  font?: { fontSize: string };
+}) {
+  return (
+    <div className="relative">
+      <div className="mb-[6%] mr-[10%] overflow-hidden rounded-[var(--radius-frame)] border border-line bg-white">
+        <div className="aspect-[16/10]">
+          <Specimen url={url} dark={dark} font={font}>
+            {desktop}
+          </Specimen>
+        </div>
+      </div>
+      {/* Phone at ~3/4 of the browser's height, tucked into its lower-right corner */}
+      <div className="absolute bottom-0 right-0 w-[17%]">
+        <PhoneFrame>{phone}</PhoneFrame>
+      </div>
+    </div>
+  );
+}

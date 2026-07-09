@@ -61,9 +61,9 @@ export function Hero() {
       {/* Baseline + scroll cue */}
       <Container className="pb-6">
         <div className="rule-top flex items-center justify-between pt-5">
-          <span className="label">01 — The work, taken apart</span>
+          <span className="label">01 — The work</span>
           <a
-            href="#inspect"
+            href="#work"
             aria-label="Scroll to see the work"
             className="fade-up flex items-center gap-2 text-[0.8125rem] text-ink-3 transition-colors hover:text-ink"
             style={{ animationDelay: "700ms" }}

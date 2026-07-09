@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { Container, Section, SectionHeading, DemoTag } from "@/components/ui";
+import { Container, Section, Eyebrow, DemoTag } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 
 type Device = "desktop" | "tablet" | "phone";
@@ -155,36 +155,45 @@ export function Transformation() {
 
   return (
     <Section id="transformation" ariaLabel="Interactive website transformation" className="bg-surface-1">
-      <Container className="flex flex-col items-center gap-12">
+      <Container className="flex flex-col gap-12">
+        {/* Asymmetric lead: claim left, context + device toggle right */}
         <Reveal>
-          <SectionHeading
-            align="center"
-            eyebrow="Drag to compare"
-            title="From dated to modern — the same business"
-            tag="A fictional concept showing the kind of transformation we design. Drag the handle, or try it at tablet and phone size."
-          />
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="flex flex-col gap-6">
+              <Eyebrow>Drag to compare</Eyebrow>
+              <h2 className="font-display max-w-[16ch] text-[clamp(2.2rem,4.6vw,4.2rem)] leading-[1.02]">
+                The same business. A{" "}
+                <span className="font-display-italic">different</span> first impression.
+              </h2>
+            </div>
+            <div className="flex flex-col gap-5 md:items-end">
+              <p className="max-w-[38ch] text-[0.9375rem] leading-relaxed text-ink-2 md:text-right">
+                A fictional concept showing the kind of transformation we design. Drag the
+                handle, or try it at tablet and phone size.
+              </p>
+              <div role="group" aria-label="Preview device" className="flex w-fit rounded-full border border-line bg-canvas p-1">
+                {(["desktop", "tablet", "phone"] as Device[]).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    aria-pressed={device === d}
+                    onClick={() => {
+                      setDevice(d);
+                      setPos(DEFAULT_POS[d]);
+                    }}
+                    className={`rounded-full px-4 py-1.5 text-[0.8438rem] font-medium capitalize transition-colors duration-150 ${
+                      device === d ? "bg-surface-3 text-ink" : "text-ink-2 hover:text-ink"
+                    }`}
+                  >
+                    {d}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
         </Reveal>
 
         <Reveal className="flex w-full flex-col items-center gap-6">
-          <div role="group" aria-label="Preview device" className="flex rounded-full border border-line bg-canvas p-1">
-            {(["desktop", "tablet", "phone"] as Device[]).map((d) => (
-              <button
-                key={d}
-                type="button"
-                aria-pressed={device === d}
-                onClick={() => {
-                  setDevice(d);
-                  setPos(DEFAULT_POS[d]);
-                }}
-                className={`rounded-full px-4 py-1.5 text-[0.8438rem] font-medium capitalize transition-colors duration-150 ${
-                  device === d ? "bg-surface-3 text-ink" : "text-ink-2 hover:text-ink"
-                }`}
-              >
-                {d}
-              </button>
-            ))}
-          </div>
-
           <div className={`relative w-full transition-[max-width] duration-300 ${WRAPPER[device]}`}>
             <div className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap">
               <DemoTag>Concept — fictional business</DemoTag>

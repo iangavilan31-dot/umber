@@ -38,6 +38,22 @@ const run = async () => {
   await page.waitForTimeout(1400);
   await shot(page, "01-hero");
 
+  // THE WORK — the flagship showcase (chapter 01): both launches + upcoming index.
+  await page.evaluate(() => {
+    const el = document.querySelector("#work");
+    window.scrollTo({ top: el.offsetTop + 120, behavior: "instant" });
+  });
+  await page.waitForTimeout(900);
+  await shot(page, "02-work-lead");
+  await page.evaluate(() => {
+    const h = [...document.querySelectorAll("#work h3")].find((x) =>
+      x.textContent.includes("Leah Gavilan")
+    );
+    window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 220, behavior: "instant" });
+  });
+  await page.waitForTimeout(900);
+  await shot(page, "02b-work-leah");
+
   // INSPECT — the signature. Capture all three lenses (real clicks).
   await page.locator("#inspect").scrollIntoViewIfNeeded();
   await page.waitForTimeout(1800); // let attention path draw
@@ -49,8 +65,8 @@ const run = async () => {
   await page.waitForTimeout(1000);
   await shot(page, "04-inspect-performance");
 
-  // Statement
-  await page.getByText("Trust is built in the", { exact: false }).first().scrollIntoViewIfNeeded();
+  // Statement (Act II pivot)
+  await page.getByText("We don't design websites", { exact: false }).first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);
   await shot(page, "05-statement");
 
@@ -69,6 +85,11 @@ const run = async () => {
   await page.waitForTimeout(300);
   await shot(page, "07-transformation-dragged");
 
+  // Concepts rail (Act II close) — now desktop+phone stages
+  await page.locator("#industries").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(700);
+  await shot(page, "09-concepts");
+
   // Timeline — scroll-scrubbed sticky artboard
   const tl = await page.evaluate(() => {
     const el = document.querySelector("#timeline");
@@ -80,14 +101,6 @@ const run = async () => {
     await page.waitForTimeout(600);
     await shot(page, `08-timeline-${i}`);
   }
-
-  // Concepts + real work
-  await page.locator("#work").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(700);
-  await shot(page, "09-concepts");
-  await page.locator("#portfolio").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(700);
-  await shot(page, "10-work");
 
   // FAQ — open an item
   await page.locator("#faq").scrollIntoViewIfNeeded();
@@ -121,6 +134,9 @@ const run = async () => {
   await mob.goto(BASE, { waitUntil: "networkidle" });
   await mob.waitForTimeout(1400);
   await shot(mob, "20-mobile-hero");
+  await mob.locator("#work").scrollIntoViewIfNeeded();
+  await mob.waitForTimeout(1200);
+  await shot(mob, "20b-mobile-work");
   await mob.locator("#inspect").scrollIntoViewIfNeeded();
   await mob.waitForTimeout(1200);
   await shot(mob, "21-mobile-inspect");

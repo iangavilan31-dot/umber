@@ -122,7 +122,7 @@ export function Inspect() {
           </p>
           <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
             <h2 className="font-display max-w-[16ch] text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1.02]">
-              This is a site we built.
+              This is how we build.
               <br />
               <span className="font-display-italic text-[#cdbfa6]">Take it apart.</span>
             </h2>

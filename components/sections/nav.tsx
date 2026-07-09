@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { Container } from "@/components/ui";
 
 const LINKS = [
-  { href: "#inspect", label: "Approach" },
   { href: "#work", label: "Work" },
+  { href: "#inspect", label: "Approach" },
   { href: "#faq", label: "Pricing" },
 ];
 

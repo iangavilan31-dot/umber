@@ -55,6 +55,17 @@ Vertical space between sections varies (some 96px, some 200px+). One clear focal
 - **Motion:** ease `[0.21,0.47,0.32,0.98]`, 300–600ms. Soft fades, masked reveals, scroll-scrub,
   micro-hover. Fails open (content visible statically + under reduced-motion). Never spins for decoration.
 
+## Project presentation (the launch grammar)
+Every project — real or concept — is shown as a complete experience, never a flat screenshot:
+- **Stage**: bespoke CSS desktop specimen in a quiet browser frame (hairline, no shadow) +
+  phone at ~3/4 of the frame's height tucked into its lower-right corner (dark bezel,
+  percentage radii; the phone carries the stage's single soft shadow). Shared primitives in
+  `components/specimen.tsx` — never rebuild these per section.
+- **Placard** (live work only): a hairline spec sheet — Typeface specimen / Palette chips /
+  Scope / Measured. "Measured" holds real numbers only; no invented metrics, ever.
+- **Folio rule**: editions are numbered ("Edition 01 · sector") — the catalogue line that
+  makes work collectible. In-development work appears as a quiet numbered index, not cards.
+
 ## Inspect (the signature — NOT a dev overlay)
 An invited, museum-style "take the work apart" experience on a real specimen, in client language:
 - **Attention** — animated eye-path showing where a visitor looks, in order, and why.

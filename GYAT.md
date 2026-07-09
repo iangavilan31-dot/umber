@@ -67,7 +67,11 @@ self-serve review demo (Demo-labeled), booking near the hero. All proof honest (
 2. ~~S05 master-directive section loop~~ **DONE (2026-07-08)**: all six sections (Hero/Nav/
    Portfolio/Process/Contact/Footer) perfected + per-section review panels in `docs/GRADES.md`.
    See DECISIONS D-019/D-020.
-3. Phase 6 gate — 3 blind adversarial critics ≥90 (fresh agents) → `docs/GRADES.md` (NOT run yet;
-   the S05 panels were in-session, not blind).
-4. Before deploy / real traffic: wire conversion (domain + inbox + form backend; the booking
+3. ~~S06 first-principles rebuild~~ **DONE (2026-07-08, Fable 5)**: three-act arc (portfolio
+   is the hero — new Showcase chapter with device stages + identity placards; concepts rail
+   upgraded to desktop+phone; Statement pivot; asymmetric Transformation lead). D-021/D-022,
+   panels + final-gate checklist in `docs/GRADES.md` S06.
+4. Phase 6 gate — 3 blind adversarial critics ≥90 (fresh agents) → `docs/GRADES.md` (NOT run yet;
+   the S05/S06 panels were in-session, not blind).
+5. Before deploy / real traffic: wire conversion (domain + inbox + form backend; the booking
    form is `mailto:`-only), confirm FAQ pricing, confirm name/domain. See DECISIONS D-009/D-010.

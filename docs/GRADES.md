@@ -174,3 +174,116 @@ cover format is deliberate, a form is a form). Everything else ≥9.
 **The formal GYAT gate (3 blind adversarial critics ≥90, spawned fresh) is still the
 step between this and deploy** — plus the D-009 conversion wiring (domain, inbox, form
 backend) and Ian's pricing/name confirmations.
+
+---
+
+# S06 — First-principles rebuild (Fable 5, 2026-07-08)
+
+Directive: "DESIGN A WORLD-CLASS CREATIVE STUDIO WEBSITE" — forget the current
+implementation, rebuild the experience from first principles; portfolio is the hero;
+chapters not sections; craft and conversion reinforce each other. Grounded in the
+skeptic-gated research canon (vault, 2026-07-08) + DESIGN_DNA.md; brand direction kept
+(the directive itself: the prototype "discovered the brand direction").
+
+## Architecture — five concepts, one winner
+
+A. **Gallery-first** — work immediately after the cover. Answers the skeptic's first
+   question ("can they design?") with real, clickable proof. Strong.
+B. **Take-apart spine** (incumbent) — Inspect before any work is shown. Fails the
+   ladder: annotating a fictional site before credibility exists reads presumptuous.
+C. **One continuous case story** — whole page follows one business. Cohesive but
+   fictional-heavy, specimen fatigue, highest explain-not-demonstrate risk.
+D. **Three-act film** — Act I craft (Hero → Work → Inspect), Act II your business
+   (Statement pivot → Transformation → Concepts), Act III decision (Process → FAQ →
+   Booking). A is act one of this.
+E. **Portfolio-is-the-page** — conversion woven between massive cases. Inventory
+   reality kills it: two live projects can't carry a whole page; pricing needs an
+   addressable home (nav).
+
+**Winner: D**, absorbing A (work first) and E's case treatment for the two live
+projects. Every chapter now answers the next skeptic question in order: design? →
+work; improve MY business? → transformation + industries; trust? → pricing/ownership;
+easy? → process; next? → booking.
+
+## 01 · Showcase (new flagship — `showcase.tsx`)
+Each live project is a premium launch: folio rule (Edition 01 · sector), composed
+device stage (desktop browser + phone at ~3/4 frame height, tucked lower-right, the
+one shadow), identity placard (Typeface specimen / Palette chips / Scope / Measured),
+purpose line, live link. Alternating composition; in-development work closes the
+chapter as a quiet numbered index. Honest throughout: own projects, no borrowed
+logos; "Measured — Lighthouse 92 · 100 · 100" is a real measurement (gavika).
+
+| Dimension | Score | Note |
+|---|---|---|
+| Hierarchy | 9.5 | folio → stage → placard; one focal per screen |
+| Typography | 9.5 | serif names at poster scale; placard = quiet tnum spec sheet |
+| Trust | 10 | live clickable sites first; real measured numbers; no logos borrowed |
+| Composition | 9.5 | alternating stages, asymmetric lead |
+| Originality | 9 | placard-as-collectible; device stage is bespoke CSS, no stock mockups |
+| Conversion | 9.5 | answers "can they design" by minute one |
+| Accessibility | 9.5 | labeled links, aria-hidden specimens, focus offsets |
+| Craftsmanship | 9.5 | phone proportion corrected after first shoot (was full-height) |
+| Performance | 10 | pure CSS specimens, zero images |
+| Consistency | 10 | shared Stage/Placard primitives reused by the rail |
+| Emotional impact | 9 | Gavika's blue stage is the page's first color moment |
+
+Verdict: PASS. Defect found by looking (not by the rig): phone frame rendered at
+full desktop-frame height and covered stage content → Stage rebalanced (17% width,
+10%/6% margins). Shots: docs/qa/02-work-lead.png, 02b-work-leah.png, 20b-mobile-work.png.
+
+## 02 · Concepts rail (upgraded)
+Every concept is now a complete experience: desktop + phone via the same Stage
+primitive (a local owner's traffic is mostly phones — the mobile answer is now
+visible, not claimed). Rail mechanics untouched (S05-proven native snap). id →
+#industries (showcase owns #work).
+
+| Dimension | Score | Note |
+|---|---|---|
+| Hierarchy | 9.5 | stage big, before-footnote small — magazine order kept |
+| Trust | 9.5 | Concept tags + fictional names unchanged (D-007) |
+| Conversion | 9.5 | phone-first proof for the phone-first buyer |
+| Craftsmanship | 9 | law "Free consult" clip fixed by the same Stage rebalance |
+| Consistency | 10 | one primitive everywhere |
+
+Verdict: PASS. Shot: docs/qa/09-concepts.png.
+
+## 03 · Statement (Act II pivot, rewritten)
+"We don't design websites to be admired. / We design them to be *chosen*." — turns
+the page from craft to the visitor's business in one quiet poster beat. Killed the
+last fake serif weight (font-[440]). Kept centered: a single focal line is a
+deliberate quiet beat, not a template tell.
+
+Verdict: PASS (panel floor 9; Originality 9 — earns its place as the hinge of the
+three-act structure). Shot: docs/qa/05-statement.png.
+
+## 04 · Transformation (lead recomposed)
+Centered SectionHeading (last one on the page) → asymmetric: title left ("The same
+business. A *different* first impression."), context + device toggle right. Slider
+untouched (S05-proven drag/keyboard/reduced-motion).
+
+Verdict: PASS. Shot: docs/qa/06-transformation.png.
+
+## 05 · Inspect (copy honesty fix)
+"This is a site we built" (tension with the Concept footnote) → "This is how we
+build." — stronger AND honest. Position now earns it: the visitor has just seen
+real work, so the take-apart reads as generosity, not lecture.
+
+Verdict: PASS. Shot: docs/qa/02-inspect-attention.png.
+
+## Final quality gate (directive checklist)
+- Handcrafted feel: PASS — bespoke CSS specimens, no stock, no template grids.
+- Typography exceptional: PASS — two faces, true weights only, tnum figures, poster
+  scale reserved for cover/close/launch names.
+- One visual language: PASS — Stage/Placard/folio primitives shared across chapters.
+- Motion invisible yet premium: PASS — transform/opacity only, fails open, hover
+  lifts ≤4px, zero scrolljack (timeline scrub is native scroll).
+- Nothing AI-generated-feeling: PASS to the panel's eye — banned list clean
+  (no neon, no glass, no mono microtype, no fake weights, no cursive).
+- Immersive project presentation: PASS — device stages + placards + live links.
+- Conversion ladder: PASS — each chapter answers the next skeptic question in order.
+- **Deploy gate: STILL CLOSED** — formal 3-blind-critic run (fresh agents, ≥90) not
+  yet executed; D-009 conversion wiring (domain/inbox/form backend) still Ian-gated.
+
+QA: tsc clean · shoot.mjs CLEAN twice (desktop 1440 / mobile 390 / reduced-motion;
+real clicks: lenses ×3, slider drag, FAQ, booking fill, mobile menu) · every new
+chapter eyeballed from actual captures, one real defect found and fixed that way.

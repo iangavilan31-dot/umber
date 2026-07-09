@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Container, Section, Eyebrow, DemoTag } from "@/components/ui";
 import { Reveal } from "@/components/motion";
-import { Specimen, PANEL_FONT } from "@/components/specimen";
+import { Stage } from "@/components/specimen";
 
 /*
   Featured concepts as a horizontal editorial gallery — one large art-directed panel per
-  industry, user-scrolled (native snap, never hijacked). Each panel shows the concept big
-  and the "before" small: the magazine way round. Honest labeling throughout (D-007).
+  industry, user-scrolled (native snap, never hijacked). Each concept is shown as a
+  complete experience — desktop AND phone, because that's where their customers are —
+  with the "before" small: the magazine way round. Honest labeling throughout (D-007).
 */
 
 /* ---------- The "before" insets — deliberately dated, kept small ---------- */
@@ -63,9 +64,8 @@ function RestoBefore() {
 
 /* ---------- The concepts, at panel scale (em-driven, container-scaled) ---------- */
 
-function LawConcept() {
+function LawDesktop() {
   return (
-    <Specimen url="harlan-reyes.example" dark font={PANEL_FONT}>
       <div className="flex flex-1 flex-col bg-[#101623] px-[1.6em] pb-[1.3em] pt-[1em] text-[#eef1f6]">
         <div className="flex items-center justify-between text-[0.62em]">
           <span className="font-semibold tracking-[0.02em]">Harlan &amp; Reyes</span>
@@ -89,13 +89,39 @@ function LawConcept() {
           <span>Same-week appointments</span>
         </div>
       </div>
-    </Specimen>
   );
 }
 
-function HvacConcept() {
+function LawPhone() {
   return (
-    <Specimen url="northwindair.example" font={PANEL_FONT}>
+    <div className="flex h-full flex-col bg-[#101623] px-[1em] pb-[1em] pt-[0.9em] text-[#eef1f6]">
+      <div className="flex items-center justify-between text-[0.6em]">
+        <span className="font-semibold">Harlan &amp; Reyes</span>
+        <span className="flex flex-col gap-[0.3em]">
+          <span className="h-px w-[1.6em] bg-white/50" />
+          <span className="h-px w-[1.6em] bg-white/50" />
+        </span>
+      </div>
+      <div className="mt-auto flex flex-col gap-[0.5em]">
+        <span className="text-[0.52em] font-medium uppercase tracking-[0.22em] text-[#9fb4d8]">
+          Tri-county · 30 years
+        </span>
+        <span className="text-[1.15em] font-semibold leading-[1.08] tracking-[-0.015em]">
+          Clear answers when it matters most.
+        </span>
+        <span className="mt-[0.3em] w-fit rounded-full bg-white px-[1em] py-[0.45em] text-[0.6em] font-semibold text-[#101623]">
+          Book a consultation
+        </span>
+        <span className="border-t border-white/10 pt-[0.6em] text-[0.52em] text-white/50">
+          No fee unless we win
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function HvacDesktop() {
+  return (
       <div className="flex flex-1 flex-col bg-[#f4f7fa] px-[1.6em] pb-[1.3em] pt-[1em] text-[#152230]">
         <div className="flex items-center justify-between text-[0.62em]">
           <span className="font-semibold">Northwind Air</span>
@@ -121,13 +147,39 @@ function HvacConcept() {
           <span>Financing available</span>
         </div>
       </div>
-    </Specimen>
   );
 }
 
-function RestoConcept() {
+function HvacPhone() {
   return (
-    <Specimen url="osterialume.example" font={PANEL_FONT}>
+    <div className="flex h-full flex-col bg-[#f4f7fa] px-[1em] pb-[1em] pt-[0.9em] text-[#152230]">
+      <div className="flex items-center justify-between text-[0.6em]">
+        <span className="font-semibold">Northwind Air</span>
+        <span className="flex flex-col gap-[0.3em]">
+          <span className="h-px w-[1.6em] bg-[#152230]/50" />
+          <span className="h-px w-[1.6em] bg-[#152230]/50" />
+        </span>
+      </div>
+      <div className="mt-auto flex flex-col gap-[0.5em]">
+        <span className="w-fit rounded-full bg-[#1d5f9e]/10 px-[0.8em] py-[0.3em] text-[0.52em] font-medium text-[#1d5f9e]">
+          Same-day repair
+        </span>
+        <span className="text-[1.15em] font-semibold leading-[1.08] tracking-[-0.015em]">
+          Comfort on schedule, all year round.
+        </span>
+        <span className="mt-[0.3em] w-fit rounded-full bg-[#1d5f9e] px-[1em] py-[0.45em] text-[0.6em] font-semibold text-white">
+          Get a quote
+        </span>
+        <span className="border-t border-[#152230]/10 pt-[0.6em] text-[0.52em] text-[#152230]/55">
+          ★★★★★ 480 local reviews
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function RestoDesktop() {
+  return (
       <div className="flex flex-1 flex-col bg-[#fbf7f0] px-[1.6em] pb-[1.3em] pt-[1em] text-[#2b201a]">
         <div className="flex items-center justify-between text-[0.62em]">
           <span className="font-serif text-[1.15em] tracking-tight">Osteria Lume</span>
@@ -151,7 +203,32 @@ function RestoConcept() {
           <span className="h-[2.6em] rounded-[0.3em] bg-[#8f5b44]" />
         </div>
       </div>
-    </Specimen>
+  );
+}
+
+function RestoPhone() {
+  return (
+    <div className="flex h-full flex-col bg-[#fbf7f0] px-[1em] pb-[1em] pt-[0.9em] text-[#2b201a]">
+      <div className="flex items-center justify-between text-[0.6em]">
+        <span className="font-serif text-[1.1em] tracking-tight">Osteria Lume</span>
+        <span className="flex flex-col gap-[0.3em]">
+          <span className="h-px w-[1.6em] bg-[#2b201a]/50" />
+          <span className="h-px w-[1.6em] bg-[#2b201a]/50" />
+        </span>
+      </div>
+      <div className="mt-auto flex flex-col gap-[0.5em]">
+        <span className="font-serif text-[1.2em] leading-[1.1] tracking-[-0.01em]">
+          Dinner from five. The menu changes weekly.
+        </span>
+        <span className="mt-[0.3em] w-fit rounded-full bg-[#7a2e1d] px-[1em] py-[0.45em] text-[0.6em] font-semibold text-white">
+          Book a table
+        </span>
+        <div className="grid grid-cols-2 gap-[0.4em] pt-[0.3em]">
+          <span className="h-[2em] rounded-[0.25em] bg-[#d8c4ae]" />
+          <span className="h-[2em] rounded-[0.25em] bg-[#8f5b44]" />
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -161,7 +238,7 @@ const CONCEPTS = [
   {
     name: "Harlan & Reyes Law",
     niche: "Law firm",
-    concept: <LawConcept />,
+    stage: <Stage url="harlan-reyes.example" dark desktop={<LawDesktop />} phone={<LawPhone />} />,
     before: <LawBefore />,
     fixes: [
       "Consultation booking above the fold",
@@ -172,7 +249,7 @@ const CONCEPTS = [
   {
     name: "Northwind Air",
     niche: "HVAC",
-    concept: <HvacConcept />,
+    stage: <Stage url="northwindair.example" desktop={<HvacDesktop />} phone={<HvacPhone />} />,
     before: <HvacBefore />,
     fixes: [
       "One-tap call and booking on mobile",
@@ -183,7 +260,7 @@ const CONCEPTS = [
   {
     name: "Osteria Lume",
     niche: "Restaurant",
-    concept: <RestoConcept />,
+    stage: <Stage url="osterialume.example" desktop={<RestoDesktop />} phone={<RestoPhone />} />,
     before: <RestoBefore />,
     fixes: [
       "Menu as real pages — no 14MB PDF",
@@ -244,7 +321,7 @@ export function Projects() {
   };
 
   return (
-    <Section id="work" ariaLabel="Featured concept work" className="overflow-hidden">
+    <Section id="industries" ariaLabel="Featured concept work" className="overflow-hidden">
       {/* Asymmetric lead: title left, honesty + controls right */}
       <Container className="flex flex-col gap-6">
         <Reveal>
@@ -310,11 +387,9 @@ export function Projects() {
           >
             <div className="card overflow-hidden rounded-[var(--radius-frame)]">
               <div className="grid lg:grid-cols-[1.55fr_1fr]">
-                {/* The concept, big and clean */}
+                {/* The concept — desktop + phone as one composed stage */}
                 <div className="border-b border-line bg-surface-1 p-4 sm:p-6 lg:border-b-0 lg:border-r">
-                  <div className="overflow-hidden rounded-[6px] shadow-[var(--shadow-soft)]">
-                    <div className="aspect-[16/10]">{c.concept}</div>
-                  </div>
+                  {c.stage}
                 </div>
                 {/* Matter — with the old site as a small evidence footnote */}
                 <div className="flex flex-col gap-5 p-6 lg:p-8">

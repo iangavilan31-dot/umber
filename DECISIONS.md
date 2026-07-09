@@ -115,3 +115,21 @@
   captures need human-paced priming: 90ms scroll steps race the IntersectionObserver and shoot blank
   reveals (false alarm this session — `Reveal` was always `once:true` and correct); shoot.mjs primePage
   now steps 0.6·viewport @400ms.
+- **D-021 (2026-07-08, S06) — three-act architecture (supersedes D-018's order).** Ian's
+  "world-class studio / first-principles" master directive executed as a structural rebuild,
+  not polish. New arc: ACT I craft (Hero → **Showcase** → Inspect) · ACT II your business
+  (Statement pivot → Transformation → Concepts `#industries`) · ACT III decision (Timeline →
+  FAQ → Booking). Rationale: the conversion ladder's first question ("can they design?") must
+  be answered by real, clickable work immediately — the old order held the portfolio until
+  ~60% down and let Inspect lecture before credibility existed. Five architectures evaluated
+  in docs/GRADES.md S06. `#work` now = showcase; work.tsx unrendered (kept on disk, D-017
+  precedent); Inspect heading → "This is how we build." (honesty + position fix).
+- **D-022 (2026-07-08, S06) — device-stage + placard presentation system.** Every project
+  (real or concept) is presented as a complete experience via shared primitives in
+  `components/specimen.tsx`: `PhoneFrame` (dark bezel, percentage radii, holds any width) and
+  `Stage` (desktop browser + phone at ~3/4 frame height tucked lower-right; browser keeps the
+  hairline, phone carries the single soft shadow). Live projects add the collectible identity
+  placard (Typeface / Palette chips / Scope / Measured) + folio rule ("Edition 01 · sector").
+  First shoot caught the phone at full frame height covering stage content — proportion is
+  now a rule, not a taste call. Honest metrics only in "Measured" (gavika Lighthouse
+  92·100·100 is a real measurement).
