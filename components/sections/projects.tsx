@@ -69,7 +69,7 @@ function LawDesktop() {
       <div className="flex flex-1 flex-col bg-[#101623] px-[1.6em] pb-[1.3em] pt-[1em] text-[#eef1f6]">
         <div className="flex items-center justify-between text-[0.62em]">
           <span className="font-semibold tracking-[0.02em]">Harlan &amp; Reyes</span>
-          <span className="flex items-center gap-[1.6em] text-white/60">
+          <span className="flex items-center gap-[1.6em] text-white/80">
             <span>Injury</span><span>Family</span><span>Estates</span>
             <span className="rounded-full bg-white px-[1.1em] py-[0.4em] font-semibold text-[#101623]">Free consult</span>
           </span>
@@ -125,7 +125,7 @@ function HvacDesktop() {
       <div className="flex flex-1 flex-col bg-[#f4f7fa] px-[1.6em] pb-[1.3em] pt-[1em] text-[#152230]">
         <div className="flex items-center justify-between text-[0.62em]">
           <span className="font-semibold">Northwind Air</span>
-          <span className="flex items-center gap-[1.6em] text-[#152230]/60">
+          <span className="flex items-center gap-[1.6em] text-[#152230]/80">
             <span>Repair</span><span>Install</span><span>Tune-ups</span>
             <span className="rounded-full bg-[#1d5f9e] px-[1.1em] py-[0.4em] font-semibold text-white">Book service</span>
           </span>
@@ -142,7 +142,7 @@ function HvacDesktop() {
             <span className="text-[#152230]/60">Upfront pricing — no surprises</span>
           </div>
         </div>
-        <div className="flex items-center justify-between border-t border-[#152230]/10 pt-[0.8em] text-[0.56em] text-[#152230]/55">
+        <div className="flex items-center justify-between border-t border-[#152230]/10 pt-[0.8em] text-[0.56em] text-[#152230]/75">
           <span>24/7 emergency line</span>
           <span>Financing available</span>
         </div>
@@ -170,7 +170,7 @@ function HvacPhone() {
         <span className="mt-[0.3em] w-fit rounded-full bg-[#1d5f9e] px-[1em] py-[0.45em] text-[0.6em] font-semibold text-white">
           Get a quote
         </span>
-        <span className="border-t border-[#152230]/10 pt-[0.6em] text-[0.52em] text-[#152230]/55">
+        <span className="border-t border-[#152230]/10 pt-[0.6em] text-[0.52em] text-[#152230]/75">
           24/7 emergency line
         </span>
       </div>
@@ -183,7 +183,7 @@ function RestoDesktop() {
       <div className="flex flex-1 flex-col bg-[#fbf7f0] px-[1.6em] pb-[1.3em] pt-[1em] text-[#2b201a]">
         <div className="flex items-center justify-between text-[0.62em]">
           <span className="font-serif text-[1.15em] tracking-tight">Osteria Lume</span>
-          <span className="flex items-center gap-[1.6em] text-[#2b201a]/60">
+          <span className="flex items-center gap-[1.6em] text-[#2b201a]/80">
             <span>Menu</span><span>Hours</span>
             <span className="rounded-full bg-[#7a2e1d] px-[1.1em] py-[0.4em] font-semibold text-white">Reserve</span>
           </span>

@@ -24,7 +24,7 @@ export function MiniChrome({ url, dark = false }: { url: string; dark?: boolean 
       </span>
       <span
         className={`flex-1 truncate rounded-[0.4em] px-[0.7em] py-[0.25em] text-[0.6em] ${
-          dark ? "bg-white/10 text-white/55" : "bg-black/5 text-black/45"
+          dark ? "bg-white/10 text-white/80" : "bg-black/5 text-black/70"
         }`}
       >
         {url}
@@ -88,7 +88,7 @@ export function Stage({
 }) {
   return (
     <div className="relative">
-      <div className="mb-[6%] mr-[10%] overflow-hidden rounded-[var(--radius-frame)] border border-line bg-white">
+      <div className="mb-0 mr-0 overflow-hidden rounded-[var(--radius-frame)] border border-line bg-white sm:mb-[6%] sm:mr-[10%]">
         <div className="aspect-[16/10]">
           <Specimen url={url} dark={dark} font={font}>
             {desktop}
@@ -96,7 +96,7 @@ export function Stage({
         </div>
       </div>
       {/* Phone at ~3/4 of the browser's height, tucked into its lower-right corner */}
-      <div className="absolute bottom-0 right-0 w-[17%]">
+      <div className="absolute bottom-0 right-0 hidden w-[17%] sm:block">
         <PhoneFrame>{phone}</PhoneFrame>
       </div>
     </div>

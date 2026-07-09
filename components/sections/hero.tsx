@@ -66,7 +66,7 @@ export function Hero() {
           <a
             href="#work"
             aria-label="Scroll to see the work"
-            className="fade-up flex items-center gap-2 text-[0.8125rem] text-ink-3 transition-colors hover:text-ink"
+            className="fade-up flex items-center gap-2 py-2 text-[0.8125rem] text-ink-3 transition-colors hover:text-ink"
             style={{ animationDelay: "700ms" }}
           >
             Scroll

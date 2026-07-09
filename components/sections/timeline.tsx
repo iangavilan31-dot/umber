@@ -57,7 +57,7 @@ function StageAnalysis() {
       {pins.map((p, i) => (
         <m.span
           key={p.t}
-          className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-[0.4em] rounded-full border border-[#c0392b]/50 bg-white/92 px-[0.7em] py-[0.32em] text-[0.55em] font-medium text-[#a5281b] shadow-sm"
+          className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-[0.4em] rounded-full border border-[#c0392b]/50 bg-white px-[0.7em] py-[0.32em] text-[0.55em] font-medium text-[#a5281b] shadow-sm"
           style={{ left: p.x, top: p.y }}
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -205,7 +205,7 @@ const ARTBOARDS = [StageCurrent, StageAnalysis, StageWireframe, StageSystem, Sta
 function Artboard({ idx }: { idx: number }) {
   const Comp = ARTBOARDS[idx] ?? StageFinal;
   return (
-    <div className="card overflow-hidden rounded-[var(--radius-frame)] shadow-[var(--shadow-soft)]">
+    <div aria-hidden className="card overflow-hidden rounded-[var(--radius-frame)] shadow-[var(--shadow-soft)]">
       <div className="flex items-center gap-2.5 border-b border-line px-3.5 py-2.5">
         <div aria-hidden className="flex gap-1.5">
           <span className="h-2 w-2 rounded-full bg-ink/10" />
@@ -309,9 +309,9 @@ export function Timeline() {
                       >
                         <span className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${active ? "bg-canvas" : done ? "bg-accent" : "bg-transparent"}`} />
                       </span>
-                      <div className={`flex flex-col gap-1 transition-opacity duration-300 ${active || reduced ? "opacity-100" : "opacity-85"}`}>
-                        <h3 className="flex items-baseline gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.01em]">
-                          <span className="tnum text-[0.75rem] font-medium text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                      <div className="flex flex-col gap-1">
+                        <h3 className={`flex items-baseline gap-2.5 text-[1.0625rem] font-semibold tracking-[-0.01em] transition-colors duration-300 ${active || reduced ? "text-ink" : "text-ink-2"}`}>
+                          <span className={`tnum text-[0.75rem] font-medium ${active || reduced ? "text-ink-3" : "text-ink-2"}`}>{String(i + 1).padStart(2, "0")}</span>
                           {title}
                         </h3>
                         <p className="max-w-[42ch] text-[0.9063rem] leading-relaxed text-ink-2">{body}</p>

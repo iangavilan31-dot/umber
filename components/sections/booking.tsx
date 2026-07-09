@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Container, Section, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 
@@ -27,14 +27,12 @@ type Status = "idle" | "sent";
 
 export function Booking() {
   const [status, setStatus] = useState<Status>("idle");
-  const nextRef = useRef<HTMLInputElement>(null);
+  // Controlled so the POSTed value is provably the ABSOLUTE url — FormSubmit
+  // resolves a relative `_next` against its own origin (audit catch, S07 R2).
+  const [nextUrl, setNextUrl] = useState("/?sent=1#book");
 
-  // Success state = the FormSubmit `_next` redirect landing back on /?sent=1#book.
-  // The `_next` value is set at runtime so it's correct on localhost and in prod.
   useEffect(() => {
-    if (nextRef.current) {
-      nextRef.current.value = `${window.location.origin}/?sent=1#book`;
-    }
+    setNextUrl(`${window.location.origin}/?sent=1#book`);
     const params = new URLSearchParams(window.location.search);
     if (params.get("sent") === "1") {
       setStatus("sent");
@@ -98,7 +96,7 @@ export function Booking() {
                   className="flex h-full flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-canvas p-8"
                 >
                   {/* FormSubmit config — native POST, no CORS involved */}
-                  <input ref={nextRef} type="hidden" name="_next" value="/?sent=1#book" />
+                  <input type="hidden" name="_next" value={nextUrl} readOnly />
                   <input type="hidden" name="_subject" value="Free homepage concept request" />
                   <input type="hidden" name="_template" value="table" />
                   <input type="hidden" name="_captcha" value="false" />
@@ -113,7 +111,7 @@ export function Booking() {
                       name="name"
                       required
                       autoComplete="name"
-                      className="h-12 rounded-[var(--radius-control)] border border-line-2 bg-surface-1 px-4 text-[0.9375rem] text-ink placeholder:text-ink-3 focus:border-accent/60"
+                      className="h-12 rounded-[var(--radius-control)] border border-line-2 bg-surface-1 px-4 text-[0.9375rem] text-ink placeholder:text-ink-3/60 focus:border-accent/60"
                       placeholder="Sam Carter"
                     />
                   </div>
@@ -127,7 +125,7 @@ export function Booking() {
                       type="email"
                       required
                       autoComplete="email"
-                      className="h-12 rounded-[var(--radius-control)] border border-line-2 bg-surface-1 px-4 text-[0.9375rem] text-ink placeholder:text-ink-3 focus:border-accent/60"
+                      className="h-12 rounded-[var(--radius-control)] border border-line-2 bg-surface-1 px-4 text-[0.9375rem] text-ink placeholder:text-ink-3/60 focus:border-accent/60"
                       placeholder="sam@yourbusiness.com"
                     />
                   </div>
@@ -139,7 +137,7 @@ export function Booking() {
                       id="book-website"
                       name="website"
                       autoComplete="url"
-                      className="h-12 rounded-[var(--radius-control)] border border-line-2 bg-surface-1 px-4 text-[0.9375rem] text-ink placeholder:text-ink-3 focus:border-accent/60"
+                      className="h-12 rounded-[var(--radius-control)] border border-line-2 bg-surface-1 px-4 text-[0.9375rem] text-ink placeholder:text-ink-3/60 focus:border-accent/60"
                       placeholder="yourbusiness.com"
                     />
                   </div>
@@ -149,11 +147,13 @@ export function Booking() {
                   >
                     Get my free concept
                   </button>
-                  <p className="text-center text-[0.8125rem] leading-relaxed text-ink-3">
+                  <p className="text-center text-[0.875rem] leading-relaxed text-ink-2">
+                    Projects start at <span className="tnum font-medium text-ink">$500</span> — and
+                    you approve a fixed, written quote before any work begins. No meters, no
+                    surprises.
+                  </p>
+                  <p className="text-center text-[0.8125rem] text-ink-3">
                     Three fields — a person replies within one business day.
-                    <br />
-                    Fixed quote in writing before any work. Projects start at{" "}
-                    <span className="tnum font-medium text-ink-2">$500</span>.
                   </p>
                 </form>
               )}

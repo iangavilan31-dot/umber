@@ -101,10 +101,9 @@ function Specimen() {
 
 /* Anchor points on the specimen (% of the frame), shared by the lenses. */
 const EYE_PATH = [
-  { n: 1, x: 30, y: 44, note: "Headline" },
-  { n: 2, x: 20, y: 67, note: "Primary action" },
-  { n: 3, x: 24, y: 92, note: "Reassurance" },
-  { n: 4, x: 86, y: 13, note: "Book" },
+  { n: 1, x: 52, y: 42, note: "Headline" },
+  { n: 2, x: 36, y: 67, note: "Primary action" },
+  { n: 3, x: 42, y: 92, note: "Reassurance" },
 ];
 
 /* Tooltip anchors. `vAlign: "top"` grows the tooltip upward (for anchors near the
@@ -112,8 +111,8 @@ const EYE_PATH = [
 const CONV_LABELS = [
   { x: 50, y: 27, side: "right" as const, vAlign: "middle" as const, title: "One message", why: "A single promise — no clutter" },
   { x: 40, y: 71, side: "right" as const, vAlign: "middle" as const, title: "Primary action", why: "Isolated at the first decision point" },
-  { x: 40, y: 88, side: "right" as const, vAlign: "top" as const, title: "Reassurance", why: "The visitor's fears answered before the ask" },
-  { x: 84, y: 23, side: "left" as const, vAlign: "middle" as const, title: "Standing CTA", why: "The same next step, always reachable" },
+  { x: 40, y: 86, side: "right" as const, vAlign: "top" as const, title: "Reassurance", why: "The visitor's fears answered before the ask" },
+  { x: 96, y: 26, side: "left" as const, vAlign: "middle" as const, title: "Standing CTA", why: "The same next step, always reachable" },
 ];
 
 const METRICS = [
@@ -276,7 +275,7 @@ export function Inspect() {
                     {CONV_LABELS.map((c, i) => (
                       <m.span
                         key={c.title}
-                        className="absolute flex max-w-[min(13rem,46cqw)] flex-col gap-0.5 rounded-lg border border-[var(--line-void)] bg-[#141009]/92 px-2.5 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-sm"
+                        className="absolute flex max-w-[min(11.5rem,42cqw)] flex-col gap-0.5 rounded-lg border border-[var(--line-void)] bg-[#141009]/92 px-2.5 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-sm"
                         style={{
                           left: `${c.x}%`,
                           top: `${c.y}%`,

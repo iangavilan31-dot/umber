@@ -16,17 +16,25 @@ import { Stage } from "@/components/specimen";
    The evidence must look as good as the claim: the stages show the actual live pages,
    captured at true device sizes (1440×900 / 390×824 @2x) — never abstract boxes. */
 
-function Shot({ src }: { src: string }) {
+function Shot({ src, alt }: { src: string; alt: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static capture, fixed frame
-    <img src={src} alt="" loading="lazy" className="h-full w-full flex-1 object-cover object-top" />
+    <img src={src} alt={alt} loading="lazy" className="h-full w-full flex-1 object-cover object-top" />
   );
 }
 
-const GavikaDesktop = () => <Shot src="/shots/gavika-desktop.jpg" />;
-const GavikaPhone = () => <Shot src="/shots/gavika-phone.jpg" />;
-const LeahDesktop = () => <Shot src="/shots/leah-desktop.jpg" />;
-const LeahPhone = () => <Shot src="/shots/leah-phone.jpg" />;
+const GavikaDesktop = () => (
+  <Shot src="/shots/gavika-desktop.jpg" alt="Gavika homepage on desktop — full-bleed sky-blue hero, poster-scale grotesk wordmark, film-style scene labels" />
+);
+const GavikaPhone = () => (
+  <Shot src="/shots/gavika-phone.jpg" alt="Gavika homepage on a phone — the same sky-blue title scene, composed for a narrow screen" />
+);
+const LeahDesktop = () => (
+  <Shot src="/shots/leah-desktop.jpg" alt="Leah Gavilan portfolio on desktop — oversized editorial serif name on warm paper above a concert photograph" />
+);
+const LeahPhone = () => (
+  <Shot src="/shots/leah-phone.jpg" alt="Leah Gavilan portfolio on a phone — name, title line and photograph stacked with wide margins" />
+);
 
 /* ---------------- The collectible placard ---------------- */
 

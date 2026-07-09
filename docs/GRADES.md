@@ -314,3 +314,31 @@ CTA scrim + nav opacity bump - footer tap targets.
 
 **Ian-gated (cannot fix tonight, capped Round 1):** real domain + domain email (top SMB killer),
 first real local-business client, real domains on the two live projects.
+
+
+## S07 — Blind adversarial gate, Round 2 — 2026-07-09 (fresh agents, post-fix build)
+
+| Critic | R1 | R2 | Single-change consensus |
+|---|---|---|---|
+| Award juror (craft) | 79 | 79 | "Purge the amateur credibility signals — domain email, real portfolio domains" |
+| SMB skeptic + CRO (trust) | 71 | 71 | "Replace the Gmail + vercel.app links with a real Umber domain" |
+| Rigor auditor (measured) | 78 | 79 | Systematic AA tokens (applied post-R2) |
+
+**R2 fix round applied (same session):** controlled absolute `_next` (auditor's catch — a
+relative value would strand submitters on formsubmit.co) - MiniChrome URL text to AA -
+timeline de-emphasis moved from opacity-dimming to tokens that independently clear 4.5:1 -
+real alt text on all four portfolio captures - artboard mocks aria-hidden - after-mock
+micro-text lifted to AA - Escape returns focus to the menu toggle - tap-target floors
+(footer email, hero scroll cue) - attention lens: 3 markers beside targets (was 4, on
+targets) - conversion chips clip-proofed harder - FAQ terminal period - placeholders
+de-inked - phone mock hidden below sm - solid analysis pins - price anchor readable at the
+ask. tsc clean, shoot CLEAN, sticky verified after every batch.
+
+**GATE VERDICT — honest ceiling (D-005 clause invoked).** The >=90 bar is NOT clearable
+tonight: all three critics' top findings converge on infrastructure only Ian can buy or
+earn — (1) a real domain + domain email (the single highest-leverage item, ~$12), (2) real
+domains on gavika/leah (Cloudflare migration already prepped, blocked on Ian's signup),
+(3) a first real local-business client with a named, verifiable outcome. Every defect a
+machine could fix has been fixed across two rounds. Current honest standing ~79/71/79;
+the SMB critic states plainly that with a domain email + one real client the reply
+happens — those two unlocks are the entire remaining gap.

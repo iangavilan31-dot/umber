@@ -71,7 +71,16 @@ self-serve review demo (Demo-labeled), booking near the hero. All proof honest (
    is the hero — new Showcase chapter with device stages + identity placards; concepts rail
    upgraded to desktop+phone; Statement pivot; asymmetric Transformation lead). D-021/D-022,
    panels + final-gate checklist in `docs/GRADES.md` S06.
-4. Phase 6 gate — 3 blind adversarial critics ≥90 (fresh agents) → `docs/GRADES.md` (NOT run yet;
-   the S05/S06 panels were in-session, not blind).
-5. Before deploy / real traffic: wire conversion (domain + inbox + form backend; the booking
-   form is `mailto:`-only), confirm FAQ pricing, confirm name/domain. See DECISIONS D-009/D-010.
+4. ~~S07 CREATIVE_DIRECTION build + Phase 6 gate~~ **RUN (2026-07-08/09, Fable 5, autonomous
+   /goal)**: `docs/CREATIVE_DIRECTION.md` applied fully (D-023..D-026) — offer-first funnel,
+   identity block, colophon, real live-site screenshots in Showcase, sticky mobile CTA, live
+   FormSubmit booking form (activation email in Ian's inbox — CLICK IT). Gate ran TWICE with
+   3 fresh blind critics each: R1 79/71/78 → full fix round → R2 79/71/79 = **honest ceiling
+   (D-005)** — remaining gap is Ian-gated infrastructure, not design. Full record in
+   `docs/GRADES.md` S07.
+5. **Ian unlocks (the entire remaining gap):** (a) click the FormSubmit activation link in
+   Gmail (form goes live end-to-end); (b) buy the domain + inbox → swap CONTACT_EMAIL in
+   booking.tsx/footer.tsx (D-009); (c) Cloudflare signup → real domains on gavika/leah
+   (migration pre-staged in both repos); (d) first real local client with a named outcome →
+   becomes Edition 01. Pricing now per Ian's override: no ranges, "projects start at $500"
+   (D-024). Then deploy.

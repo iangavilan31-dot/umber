@@ -48,7 +48,7 @@ export function Faq() {
         <Reveal className="lg:sticky lg:top-28">
           <SectionHeading
             eyebrow="Questions"
-            title="Straight answers to the real questions"
+            title="Straight answers to the real questions."
             tag="If a question isn't here, ask us on the call — you'll get the same straight answer."
           />
         </Reveal>

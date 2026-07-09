@@ -43,7 +43,7 @@ export function Footer() {
               </p>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-[0.9063rem] text-ink-2 underline-offset-4 transition-colors hover:text-ink hover:underline"
+                className="w-fit py-1 text-[0.9063rem] text-ink-2 underline-offset-4 transition-colors hover:text-ink hover:underline"
               >
                 {CONTACT_EMAIL}
               </a>

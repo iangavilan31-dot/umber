@@ -140,3 +140,28 @@
 - **Still open (unchanged blockers):** D-009 conversion wiring (domain + inbox + form
   backend), pricing confirm (D-010), Leah-as-studio-work OK, formal 3-blind-critic gate
   before deploy. Transformation cinematic-dissolve idea still queued (slider solid).
+
+
+## S07 — 2026-07-08/09 (Fable 5, autonomous /goal overnight)
+- **Order:** apply `docs/CREATIVE_DIRECTION.md` completely, fully autonomous; pricing
+  override (none attached; "$500 starting" only where unavoidable); founder-forwardness
+  delegated; domain/inbox to the limit of no-account-possible.
+- **Built:** DNA §8 amendments (D-023); hero message-match (audience named, offer verbatim,
+  pre-scroll at 390px); de-priced nav/FAQ/footer + $500 line (D-024); booking rebuilt —
+  what-happens-next x3, identity line, price anchor, native FormSubmit POST to the real
+  Gmail with controlled absolute _next → /?sent=1 success state (AJAX endpoint is
+  Cloudflare-challenged, verified; D-026); activation email triggered via headed real
+  submit; identity block + Colophon footer (no invented numbers); sticky mobile CTA with
+  scrim (qa-sticky.mjs regression); real live-site screenshots into Showcase stages
+  (scripts/capture-live.mjs → public/shots/); typographic finishing sweep.
+- **Gate (Phase 6, finally run properly):** 3 fresh blind critics x2 rounds with a full
+  fix round between (all details docs/GRADES.md S07): R1 79/71/78 → R2 79/71/79 = honest
+  ceiling; consensus gap = domain email + real portfolio domains + first real client (all
+  Ian-gated). Machine-fixable defects from ALL six critiques fixed same-session, including
+  the auditor's two real catches: unlayered `.label` beating Tailwind colors on the void
+  (AA fail) and the relative `_next` that would strand real submitters on formsubmit.co.
+- **QA law upheld:** tsc + shoot.mjs CLEAN after every batch; captures eyeballed (caught
+  the shoot rig's stationary pointer hovering the submit button — capture artifact, button
+  rests charcoal per DNA); FormSubmit CORS/challenge behavior documented in D-026.
+- **Next session:** Ian's four unlocks in GYAT.md item 5, then swap email constants,
+  re-shoot, deploy.
